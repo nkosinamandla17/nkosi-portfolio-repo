@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CBZ Holdings Redesign — UX Case Study · Nkosinamandla Moyo Sangweni</title>
+<meta name="description" content="An unsolicited concept redesign of cbz.co.zw: audit, problem definition, information architecture, design decisions, design system and build.">
+<meta name="theme-color" content="#151515">
+<meta property="og:title" content="CBZ Holdings Redesign — UX Case Study">
+<meta property="og:description" content="From a 24-item header and a 7-slide carousel to a calm, task-first front door for one of Zimbabwe's major financial groups.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23E4002B'/%3E%3Ctext x='12' y='16' font-family='Arial' font-size='9' font-weight='700' text-anchor='middle' fill='%23fff'%3Ecbz%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E4002B;          /* CBZ red: fills, buttons (white text on top), large type */
+    --red-text:#B8001F;     /* small red text on paper (>=4.5:1) */
+    --red-on-dark:#FF5A6E;  /* small red text on ink (>=4.5:1) */
+    --red-soft:#FBE3E7;
+    --navy:#0B2A5B;
+    --old-navy:#2B3A8C;
+    --ink:#151515;
+    --ink-2:#45423D;
+    --ink-3:#77736C;
+    --paper:#EEEBE5;
+    --paper-2:#E6E2DA;
+    --white:#FFFFFF;
+    --line:rgba(21,21,21,.12);
+    --line-2:rgba(21,21,21,.06);
+    --on-dark:#EDEAE4;
+    --on-dark-2:#ABA69D;
+    --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
+  :focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:3px}
+
+  /* ---------- type ---------- */
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-text);
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 18px}
+  .kicker .ph{color:var(--ink-3)}
+  .dark .kicker{color:var(--red-on-dark)}
+  .dark .kicker .ph{color:var(--on-dark-2)}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin:0}
+  h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;max-width:22ch}
+  h3{font-size:21px;line-height:1.2}
+  .lead{font-size:clamp(18px,2.1vw,20px);color:var(--ink-2);max-width:62ch;margin:20px 0 0}
+  .dark .lead{color:var(--on-dark-2)}
+  p{margin:0 0 16px}
+  .note{font-size:13.5px;color:var(--ink-3);margin-top:18px;max-width:80ch}
+  .dark .note{color:var(--on-dark-2)}
+
+  /* ---------- sections ---------- */
+  section{padding:104px 0;scroll-margin-top:60px}
+  .white{background:var(--white)}
+  .dark{background:var(--ink);color:var(--on-dark)}
+  .sec-intro{margin-bottom:52px}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:50;background:rgba(21,21,21,.93);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);color:var(--on-dark);border-bottom:1px solid rgba(237,234,228,.1)}
+  .top-in{display:flex;align-items:center;gap:22px;height:56px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none}
+  .logo i{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;
+    font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+  .phase-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .phase-nav::-webkit-scrollbar{display:none}
+  .phase-nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+    color:var(--on-dark-2);padding:7px 11px;border-radius:20px;white-space:nowrap;transition:color .2s,background .2s}
+  .phase-nav a:hover{color:var(--on-dark)}
+  .phase-nav a.on{color:#fff;background:var(--red)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--on-dark);padding:88px 0 0;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,rgba(228,0,43,.32),rgba(11,42,91,.18) 55%,transparent 72%);right:-200px;top:-260px}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin-top:6px}
+  .hero h1 em{font-style:normal;color:var(--red-on-dark)}
+  .hero .lead{color:var(--on-dark-2);max-width:58ch}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);margin:52px 0 0;border-top:1px solid rgba(237,234,228,.14)}
+  .facts div{padding:20px 20px 20px 0}
+  .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-dark);margin-bottom:8px}
+  .facts dd{margin:0;font-size:15px;color:var(--on-dark)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:40px;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{transform:translateY(-2px);background:#C40025}
+  .btn-line{border-color:rgba(237,234,228,.3);color:var(--on-dark)}
+  .btn-line:hover{border-color:var(--red-on-dark)}
+  .hero-stage{position:relative;margin-top:64px;padding:0 6% 0 0}
+  .browser{background:#fff;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -10px 60px -20px rgba(0,0,0,.6)}
+  .browser .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#E4E0D8}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:#CFC9BE}
+  .browser .bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:#fff;padding:3px 12px;border-radius:20px}
+  .phone{position:absolute;right:0;bottom:-40px;width:22%;min-width:120px;border:6px solid #0b0b0b;border-radius:26px;
+    overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:#0b0b0b}
+
+  /* ---------- overview ---------- */
+  .tldr{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .tldr-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .tldr-list li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tldr-list > li > b{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-text);font-weight:500;padding-top:3px}
+  .disclaim{margin-top:40px;display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14.5px;color:var(--ink-2)}
+  .disclaim b{color:var(--ink)}
+  .disclaim i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+
+  /* ---------- before / after slider ---------- */
+  .compare-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:64px 0 16px}
+  .compare-head h3{font-size:22px}
+  .compare-head span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .compare{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1440/694;background:#fff;
+    box-shadow:0 30px 60px -38px rgba(21,21,21,.55);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  .compare .after{clip-path:inset(0 0 0 var(--pos,50%))}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);transform:translateX(-1px);pointer-events:none}
+  .compare .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--red);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--sans);letter-spacing:2px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+  .compare .lbl{position:absolute;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 10px;border-radius:20px;pointer-events:none}
+  .compare .lbl.b{left:14px;background:rgba(21,21,21,.82);color:#fff}
+  .compare .lbl.a{right:14px;background:var(--red);color:#fff}
+  .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  .compare:focus-within{outline:2.5px solid var(--red);outline-offset:3px}
+
+  /* ---------- process rail ---------- */
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px}
+  .rail a{display:block;text-decoration:none;border:1px solid rgba(237,234,228,.16);border-radius:12px;padding:18px 16px;transition:border-color .2s,transform .2s}
+  .rail a:hover{border-color:var(--red-on-dark);transform:translateY(-3px)}
+  .rail .n{font-family:var(--mono);font-size:11px;color:var(--red-on-dark)}
+  .rail .t{font-family:var(--display);font-size:19px;font-weight:600;margin:6px 0 4px;color:var(--on-dark)}
+  .rail .d{font-size:13px;color:var(--on-dark-2);line-height:1.45}
+
+  /* ---------- methods & stats ---------- */
+  .methods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .method{border-top:2px solid var(--ink);padding-top:16px}
+  .method .n{font-family:var(--mono);font-size:11px;color:var(--red-text)}
+  .method h3{font-size:18px;margin:6px 0 8px}
+  .method p{font-size:14.5px;color:var(--ink-2);margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .stat .v{font-family:var(--display);font-weight:600;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.03em;color:var(--red-text)}
+  .stat .k{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+
+  /* ---------- annotated screenshots ---------- */
+  .annot{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start;padding:52px 0;border-top:1px solid var(--line)}
+  .annot:first-of-type{border-top:none;padding-top:0}
+  .pins{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -38px rgba(21,21,21,.55)}
+  .pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--red);color:#fff;
+    font:600 13px/28px var(--mono);text-align:center;box-shadow:0 0 0 3px #fff,0 6px 14px -4px rgba(0,0,0,.5)}
+  .pin::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--red);opacity:.5;animation:ping 2.4s infinite}
+  @keyframes ping{0%{transform:scale(.7);opacity:.6}80%,100%{transform:scale(1.5);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pin::after{animation:none;opacity:0}}
+  .annot h3{font-size:22px;margin-bottom:6px}
+  .annot .where{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+  .flist{list-style:none;margin:0;padding:0;counter-reset:f}
+  .flist li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+  .flist li:last-child{border-bottom:none}
+  .flist .num{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:600 12px/24px var(--mono);text-align:center;margin-top:1px}
+  .flist b{color:var(--ink);font-weight:600}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white);margin-top:28px}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+  th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  thead th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-3);background:var(--paper)}
+  tbody tr:last-child td{border-bottom:none}
+  td b{font-weight:600}
+  .sev{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .sev::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+  .sev.h{--c:#B8001F}.sev.m{--c:#C98A12}.sev.l{--c:#8D8A84}
+
+  /* ---------- define ---------- */
+  .audiences{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .aud{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+  .aud .ic{width:40px;height:40px;border-radius:12px;background:var(--red-soft);color:var(--red-text);display:grid;place-items:center;margin-bottom:14px}
+  .aud .ic svg{width:20px;height:20px}
+  .aud h3{font-size:19px;margin-bottom:8px}
+  .aud p{font-size:14.5px;color:var(--ink-2);margin:0 0 14px}
+  .aud .job{margin-top:auto;font-size:14px;background:var(--white);border-radius:10px;padding:12px 14px;border:1px solid var(--line-2)}
+  .aud .job small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+  .insights{border-top:1px solid var(--line);margin-top:64px}
+  .ins{display:grid;grid-template-columns:80px 1fr 1fr;gap:26px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+  .ins .n{font-family:var(--display);font-size:42px;line-height:1;color:var(--red);font-weight:600}
+  .ins h3{font-size:21px}
+  .ins p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .hmw{margin-top:44px;background:var(--ink);color:var(--on-dark);border-radius:20px;padding:36px 38px;position:relative;overflow:hidden}
+  .hmw::after{content:"";position:absolute;right:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(228,0,43,.35),transparent 70%)}
+  .hmw .kicker{color:var(--red-on-dark)}
+  .hmw .ps{font-family:var(--display);font-size:clamp(22px,2.8vw,30px);line-height:1.28;margin:0;max-width:40ch;position:relative}
+  .hmw .hm{margin:22px 0 0;padding-top:22px;border-top:1px solid rgba(237,234,228,.14);font-size:16.5px;color:var(--on-dark-2);max-width:66ch;position:relative}
+  .hmw .hm b{color:var(--on-dark)}
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+  .pr{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--white)}
+  .pr .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+  .pr h3{font-size:18px;margin:8px 0 6px}
+  .pr p{font-size:14px;color:var(--ink-2);margin:0}
+
+  /* ---------- restructure ---------- */
+  .navcmp{display:grid;gap:22px}
+  .navrow{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+  .navrow .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .navrow .tag b{display:block;font-family:var(--display);font-size:46px;letter-spacing:-.03em;line-height:1;color:var(--ink);font-weight:600;margin-top:6px}
+  .navrow.after .tag b{color:var(--red-text)}
+  .navrow .shot{border-radius:10px}
+  .ia{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:64px}
+  .ia-box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .ia-box h3{font-size:20px;margin-bottom:4px}
+  .ia-box > p{font-size:14.5px;color:var(--ink-2);margin:0 0 18px}
+  .tree{list-style:none;margin:0;padding:0;font-size:14.5px}
+  .tree > li{padding:9px 0 9px 18px;border-left:2px solid var(--line);position:relative}
+  .tree > li::before{content:"";position:absolute;left:-2px;top:20px;width:12px;height:2px;background:var(--line)}
+  .tree li b{font-weight:600}
+  .tree li span{color:var(--ink-3);font-size:13px;display:block}
+  .tree .hl{border-left-color:var(--red)}
+  .tree .hl::before{background:var(--red)}
+  .tree .x b{text-decoration:line-through;text-decoration-color:var(--red);color:var(--ink-3)}
+  .ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:22px;counter-reset:l}
+  .ladder div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:14px;color:var(--ink-2);position:relative}
+  .ladder div b{display:block;font-family:var(--display);font-size:16px;color:var(--ink);margin-bottom:4px}
+  .ladder div::before{counter-increment:l;content:counter(l,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--red-text);display:block;margin-bottom:6px}
+  .ladder div.first{background:var(--ink);color:var(--on-dark-2);border-color:var(--ink)}
+  .ladder div.first b{color:#fff}
+  .ladder div.first::before{color:var(--red-on-dark)}
+  .sub-h{display:flex;align-items:baseline;gap:16px;margin:72px 0 28px;padding-top:22px;border-top:2px solid var(--ink)}
+  .sub-h h3{font-size:clamp(23px,3vw,30px)}
+  .sub-h .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-left:auto}
+
+  /* ---------- design decisions ---------- */
+  .decision{display:grid;grid-template-columns:1fr 1.45fr;gap:52px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+  .decision:first-of-type{border-top:none;padding-top:0}
+  .decision.flip{grid-template-columns:1.45fr 1fr}
+  .decision.flip .d-txt{order:2}
+  .d-txt .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-text)}
+  .d-txt h3{font-size:clamp(24px,2.8vw,30px);margin:8px 0 14px;line-height:1.15}
+  .d-txt p{color:var(--ink-2);font-size:16px}
+  .d-txt .why{font-size:14.5px;border-left:3px solid var(--red);padding:2px 0 2px 14px;color:var(--ink-2);margin-top:18px}
+  .d-txt .why b{color:var(--ink)}
+  .shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -38px rgba(21,21,21,.55);background:#fff;position:relative}
+  .shot .tg{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:20px;background:rgba(21,21,21,.82);color:#fff}
+  .shot .tg.a{background:var(--red)}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--ink-3);margin-top:12px}
+  .stack-ba{display:grid;gap:14px}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mobile-row{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+  .mobile-row .phone2{width:240px;border:7px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(21,21,21,.6)}
+
+  /* ---------- design system ---------- */
+  .ds{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .sw .c{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--c)}
+  .sw b{display:block;font-size:13.5px;margin-top:8px}
+  .sw span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .type-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .type-card .f1{font-family:var(--display);font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em}
+  .type-card .f2{font-family:var(--sans);font-size:24px;font-weight:500;margin-top:22px}
+  .type-card span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:6px}
+  .patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .pattern{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--paper)}
+  .pattern b{display:block;font-size:15px;margin-bottom:4px}
+  .pattern span{font-size:14px;color:var(--ink-2)}
+  .demo-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:40px;padding:6px 6px 6px 18px;font:600 14px/1 var(--display);margin-bottom:12px}
+  .demo-btn i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:14px}
+  .spacing{display:flex;align-items:flex-end;gap:6px;margin-bottom:12px;height:42px}
+  .spacing i{display:block;background:var(--red);border-radius:2px;width:10px}
+
+  /* ---------- build ---------- */
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .stack span{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;border:1px solid rgba(237,234,228,.2);border-radius:30px;padding:9px 16px;color:var(--on-dark)}
+  .build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .bcard{background:#202020;border:1px solid rgba(237,234,228,.1);border-radius:14px;padding:24px}
+  .bcard h3{font-size:19px;color:var(--on-dark);margin-bottom:8px}
+  .bcard p{font-size:14.5px;color:var(--on-dark-2);margin:0}
+
+  /* ---------- validate ---------- */
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .sig{border-radius:14px;padding:24px;border:1px solid var(--line);background:var(--white)}
+  .sig h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .sig h3 i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:var(--c)}
+  .sig ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+  .sig li{margin-bottom:7px}
+
+  /* ---------- reflection ---------- */
+  .reflect{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rcard{background:#202020;border:1px solid rgba(237,234,228,.1);border-radius:14px;padding:26px}
+  .rcard h3{font-size:20px;color:var(--on-dark);margin-bottom:12px}
+  .rcard ul{margin:0;padding-left:18px;color:var(--on-dark-2);font-size:15px}
+  .rcard li{margin-bottom:8px}
+  .north{margin-top:28px;border:1px solid rgba(255,90,110,.4);border-radius:14px;padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .north b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-dark)}
+  .north span{font-family:var(--display);font-size:clamp(19px,2.4vw,24px);color:var(--on-dark)}
+
+  /* ---------- footer ---------- */
+  .foot{padding:72px 0 110px;background:var(--paper)}
+  .next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:26px}
+  .next a{text-decoration:none}
+  .next .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .next .ttl{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);font-weight:600;display:flex;align-items:center;gap:14px}
+  .next a:hover .ttl{color:var(--red-text)}
+  .colo{margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* ---------- back to portfolio (shared across case studies) ---------- */
+  .nk-home{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;
+    display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 13px;min-height:44px;
+    font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    color:#F3F1EA;background:rgba(22,23,27,.82);border:1px solid rgba(243,241,234,.18);border-radius:40px;
+    text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 12px 28px -14px rgba(0,0,0,.6);transition:background .2s,transform .2s}
+  .nk-home:hover{background:#2740E6;transform:translateX(-2px)}
+  .nk-home b{font-weight:600;color:#fff}
+  @media print{.nk-home,.top{display:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .rail,.ladder{grid-template-columns:repeat(3,1fr)}
+    .stats,.methods,.audiences,.principles{grid-template-columns:repeat(2,1fr)}
+    .build-grid,.reflect{grid-template-columns:1fr}
+    .tldr,.ds,.ia,.annot{grid-template-columns:1fr;gap:32px}
+    .decision,.decision.flip{grid-template-columns:1fr;gap:26px}
+    .decision.flip .d-txt{order:0}
+    .ins{grid-template-columns:60px 1fr}
+    .ins p{grid-column:2}
+  }
+  @media (max-width:700px){
+    body{font-size:16px}
+    .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+    section{padding:72px 0}
+    .hero{padding-top:56px}
+    .facts{grid-template-columns:1fr 1fr}
+    .signals{grid-template-columns:1fr}
+    .rail,.ladder{grid-template-columns:repeat(2,1fr)}
+    .tldr-list li{grid-template-columns:1fr;gap:4px}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+    .patterns{grid-template-columns:1fr}
+    .navrow{grid-template-columns:1fr;gap:10px}
+    .navrow .tag b{display:inline;font-size:30px;margin-left:8px}
+    .mobile-row{grid-template-columns:1fr;justify-items:center}
+    .hmw{padding:28px 22px}
+    .logo span{display:none}
+    .sub-h{flex-wrap:wrap}
+    .sub-h .tag{margin-left:0}
+    .phone{bottom:-24px}
+    .pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px;line-height:22px}
+  }
+  @media (max-width:420px){
+    .methods,.audiences,.principles{grid-template-columns:1fr}
+    .stats{gap:10px}
+    .stat{padding:16px}
+    .grid4{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top"><i aria-hidden="true">cbz</i><span>CBZ Redesign</span></a>
+    <nav class="phase-nav" aria-label="Case study sections">
+      <a href="#audit">Audit</a>
+      <a href="#define">Define</a>
+      <a href="#structure">Structure</a>
+      <a href="#design">Design</a>
+      <a href="#build">Build</a>
+      <a href="#validate">Validate</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">UX case study <span class="ph">· 2026 · Concept redesign</span></p>
+    <h1>A modern bank deserves a <em>calmer</em> front door.</h1>
+    <p class="lead">CBZ Holdings runs banking, insurance, investments, agro-business and property under one roof, and its website tries to say all of it at once. I audited cbz.co.zw, defined who it has to serve, rebuilt its structure around customer tasks, then designed and coded a working redesign.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo · UX audit · IA · UI · Front-end</dd></div>
+      <div><dt>Type</dt><dd>Unsolicited concept redesign</dd></div>
+      <div><dt>Scope</dt><dd>Homepage + 7 section pages · responsive</dd></div>
+      <div><dt>Build</dt><dd>HTML · CSS · JavaScript · Vercel</dd></div>
+    </dl>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="https://cbz-blush.vercel.app" target="_blank" rel="noopener">View live redesign <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="#process">Jump to the process <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-stage">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>cbz-blush.vercel.app</span></div>
+        <img src="assets/cbz/after-home.jpg" width="1440" height="900" alt="Redesigned CBZ Holdings homepage: a single headline, 'A Modern Bank For A Modern Zimbabwe', one Explore More button, a row of group brands and a family photograph, under a one-line navigation bar.">
+      </div>
+      <div class="phone"><img src="assets/cbz/after-mobile.jpg" width="390" height="844" alt="The redesigned homepage on a phone, with the headline and button stacked above the photo."></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="white" id="overview">
+  <div class="wrap">
+    <div class="tldr">
+      <div class="rv">
+        <p class="kicker">00 <span class="ph">· Overview</span></p>
+        <h2>Six businesses, one homepage, and every one of them shouting.</h2>
+        <p class="lead">Someone who just wants to check a balance, find a branch or withdraw cash without a card has to get past five pill buttons, two rows of navigation, a currency ticker and a rotating seven-slide carousel first. The redesign gives each audience a clear path and lets the everyday tasks lead.</p>
+      </div>
+      <ul class="tldr-list rv">
+        <li><b>Problem</b><span>24 items compete in the header, the main message rotates through 7 slides, and shareholder notices sit beside everyday customer tasks.</span></li>
+        <li><b>Audience</b><span>Everyday customers, businesses, the diaspora, and investors. Four groups with very different reasons to visit.</span></li>
+        <li><b>Approach</b><span>Heuristic audit → audiences and principles → a new information architecture → design decisions → a coded, responsive build.</span></li>
+        <li><b>Outcome</b><span>Header down from <b>24 items to 10</b>, one hero message instead of 7, a task-first homepage, and one template with one primary action per business.</span></li>
+      </ul>
+    </div>
+
+    <div class="compare-head rv">
+      <h3>Before and after, side by side</h3>
+      <span>Drag or use arrow keys</span>
+    </div>
+    <div class="compare rv" id="compare">
+      <img src="assets/cbz/before-home.jpg" width="1440" height="694" alt="Original cbz.co.zw homepage: five pill buttons, two rows of navigation, a currency ticker, and a carousel slide whose headline is half hidden behind a cookie banner.">
+      <img class="after" src="assets/cbz/after-home-crop.jpg" width="1440" height="694" alt="Redesigned homepage at the same size: one navigation row, one headline and one button.">
+      <div class="handle" aria-hidden="true"></div>
+      <span class="lbl b">Before · cbz.co.zw</span>
+      <span class="lbl a">After · redesign</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the before or after homepage">
+    </div>
+
+    <div class="disclaim rv"><i aria-hidden="true">i</i><span><b>A self-initiated concept.</b> I'm not affiliated with CBZ Holdings and this wasn't commissioned. The audit is based on screenshots of the live cbz.co.zw site taken in December 2026. Brand names, product facts and figures in the redesign come from CBZ's own public content.</span></div>
+  </div>
+</section>
+
+<!-- ================= PROCESS RAIL ================= -->
+<section class="dark" id="process" style="padding:80px 0">
+  <div class="wrap">
+    <p class="kicker">The UX process <span class="ph">· Audit-led redesign</span></p>
+    <h2 style="max-width:26ch">Understand what's there, decide who it's for, then rebuild the structure before touching the pixels.</h2>
+    <p class="lead" style="margin-bottom:40px">With no access to CBZ's analytics or customers, the audit stands in for research. I'm explicit about that throughout, and the final section sets out how I'd validate the work with real users.</p>
+    <div class="rail">
+      <a href="#audit"><div class="n">01</div><div class="t">Audit</div><div class="d">Content inventory, heuristic review, task walkthroughs</div></a>
+      <a href="#define"><div class="n">02</div><div class="t">Define</div><div class="d">Audiences, insights, problem statement, principles</div></a>
+      <a href="#structure"><div class="n">03</div><div class="t">Structure</div><div class="d">Navigation, IA, homepage content priority</div></a>
+      <a href="#design"><div class="n">04</div><div class="t">Design</div><div class="d">Key decisions, mobile, design system</div></a>
+      <a href="#build"><div class="n">05</div><div class="t">Build</div><div class="d">Responsive, coded and deployed</div></a>
+      <a href="#validate"><div class="n">06</div><div class="t">Validate</div><div class="d">Test plan, success metrics, what's next</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 AUDIT ================= -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">01 <span class="ph">· Audit</span></p>
+      <h2>The content is good. The site just won't get out of its way.</h2>
+      <p class="lead">I walked the live site the way a customer would, catalogued every element on the key pages, and scored what I found against Nielsen's usability heuristics and WCAG basics.</p>
+    </div>
+
+    <div class="methods rv">
+      <div class="method"><div class="n">M1</div><h3>Content inventory</h3><p>Every link, button and widget in the header, homepage and inner pages, counted and grouped by audience.</p></div>
+      <div class="method"><div class="n">M2</div><h3>Heuristic review</h3><p>Nielsen's 10 heuristics, with each issue rated High, Medium or Low by how much it blocks a task.</p></div>
+      <div class="method"><div class="n">M3</div><h3>Task walkthroughs</h3><p>Log in to internet banking, open a diaspora account, find investor news, get an insurance cover.</p></div>
+      <div class="method"><div class="n">M4</div><h3>Accessibility spot-check</h3><p>Text over images, contrast, overlapping UI, and content locked inside pictures.</p></div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="v">24</div><div class="k">items in the header before any content: 20 links and buttons plus 4 live data points</div></div>
+      <div class="stat"><div class="v">7</div><div class="k">slides in the homepage carousel, one message at a time</div></div>
+      <div class="stat"><div class="v">3</div><div class="k">floating widgets fixed to the screen, overlapping the footer</div></div>
+      <div class="stat"><div class="v">12</div><div class="k">steps in the Diaspora Account application form</div></div>
+    </div>
+
+    <div class="sub-h rv"><h3>What I found, page by page</h3><span class="tag">Screenshots · cbz.co.zw · Dec 2026</span></div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/cbz/before-home.jpg" width="1440" height="694" alt="Original homepage with numbered markers on the pill buttons, currency ticker, double navigation, carousel dots and cookie banner.">
+        <span class="pin" style="left:62%;top:5%">1</span>
+        <span class="pin" style="left:84%;top:15%">2</span>
+        <span class="pin" style="left:13%;top:22%">3</span>
+        <span class="pin" style="left:93%;top:30%">4</span>
+        <span class="pin" style="left:24%;top:72%">5</span>
+      </figure>
+      <div>
+        <h3>Homepage</h3>
+        <div class="where">First screen · desktop</div>
+        <ol class="flist">
+          <li><span class="num">1</span><span><b>Five pill buttons</b> (Zikicash, Internet Banking, Open Account, POP Verification, Chat) all carry the same visual weight, so nothing reads as primary.</span></li>
+          <li><span class="num">2</span><span><b>A rates ticker without context:</b> "1.000 USD · 0.7232 AUD" next to "Business conditions: October" and an ETF price. It's useful data for very few visitors.</span></li>
+          <li><span class="num">3</span><span><b>Two rows of navigation, 15 links.</b> "Open Account" appears twice, and "Internet Banking" sits apart from "Internet Banking Guide".</span></li>
+          <li><span class="num">4</span><span><b>A 7-slide carousel</b> rotates the main message across subsidiaries, so most visitors only ever see one random slide.</span></li>
+          <li><span class="num">5</span><span><b>The cookie banner covers the headline</b> ("…gPartnerships"), and the text sits in translucent boxes over a busy photo.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/cbz/before-carousel.jpg" width="1440" height="682" alt="Lower homepage: a carousel of four cards mixing eBanking and investor relations, a low-contrast grey card, and floating widgets over the footer.">
+        <span class="pin" style="left:21%;top:62%">6</span>
+        <span class="pin" style="left:60%;top:73%">7</span>
+        <span class="pin" style="left:2.5%;top:96%">8</span>
+      </figure>
+      <div>
+        <h3>Homepage, lower half</h3>
+        <div class="where">Feature carousel + footer</div>
+        <ol class="flist">
+          <li><span class="num">6</span><span><b>Customer and corporate content mixed together:</b> "E-Statements" sits beside "Q3 Trading Update" and a grievances form in the same carousel.</span></li>
+          <li><span class="num">7</span><span><b>Illegible card:</b> grey text over a grey CBZ logo image. It fails contrast and is hard to read even with good vision.</span></li>
+          <li><span class="num">8</span><span><b>Floating widgets cover content:</b> the cookie-settings badge clips the footer's "Channels" link, and "Talk to us" floats over the social icons.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/cbz/before-guide.jpg" width="1440" height="685" alt="Internet Banking Guide page: an investor-relations sidebar on the left and the login instructions baked into a single infographic image.">
+        <span class="pin" style="left:7%;top:30%">9</span>
+        <span class="pin" style="left:62%;top:72%">10</span>
+      </figure>
+      <div>
+        <h3>Internet Banking Guide</h3>
+        <div class="where">Inner page · a core customer task</div>
+        <ol class="flist">
+          <li><span class="num">9</span><span><b>Shareholder notices follow you everywhere.</b> The same sidebar (Q3 trading update, grievances form, dividend declaration) shows on customer task pages.</span></li>
+          <li><span class="num">10</span><span><b>About two dozen login steps locked inside one image.</b> They can't be read by screen readers, searched, copied or comfortably zoomed on a phone.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/cbz/before-diaspora.jpg" width="1440" height="686" alt="Diaspora Account Application page: a tall empty band above the title, the investor sidebar again, and a 12-step progress indicator.">
+        <span class="pin" style="left:50%;top:36%">11</span>
+        <span class="pin" style="left:31%;top:90%">12</span>
+      </figure>
+      <div>
+        <h3>Diaspora Account Application</h3>
+        <div class="where">Inner page · a key acquisition flow</div>
+        <ol class="flist">
+          <li><span class="num">11</span><span><b>A tall empty band above the title</b> pushes the form below the fold on a laptop screen.</span></li>
+          <li><span class="num">12</span><span><b>12 numbered steps</b> with no labels, so applicants can't tell what's ahead or how long it will take.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>Findings, rated</h3><span class="tag">Severity = my rating of task impact</span></div>
+    <div class="tbl-wrap rv">
+      <table>
+        <thead><tr><th>Finding</th><th>Evidence</th><th>Heuristic / guideline</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td><b>Header overload</b></td><td>24 items: 5 pills, 15 nav links, home icon, 4 data points</td><td>Aesthetic &amp; minimalist design</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>Message hidden in a carousel</b></td><td>7 auto-rotating slides; one headline clipped by the cookie banner</td><td>Visibility · recognition over recall</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>Instructions as an image</b></td><td>Internet banking login steps live in one infographic</td><td>WCAG 1.1.1 Non-text content</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>Low-contrast text on photos</b></td><td>Translucent headline boxes; grey-on-grey grievances card</td><td>WCAG 1.4.3 Contrast</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>Audiences mixed together</b></td><td>Investor sidebar on banking and diaspora pages; IR cards in the homepage carousel</td><td>Match with the real world</td><td><span class="sev m">Medium</span></td></tr>
+          <tr><td><b>Duplicate entry points</b></td><td>Open Account ×2; Chat with us + Talk to us + chat icon</td><td>Consistency &amp; standards</td><td><span class="sev m">Medium</span></td></tr>
+          <tr><td><b>Unlabelled 12-step form</b></td><td>Numbered dots only</td><td>Visibility of system status</td><td><span class="sev m">Medium</span></td></tr>
+          <tr><td><b>Floating widgets overlap content</b></td><td>Cookie badge clips footer links; chat button over social icons</td><td>Aesthetic &amp; minimalist design</td><td><span class="sev l">Low</span></td></tr>
+          <tr><td><b>Placeholder thumbnails</b></td><td>Generic image icons on half the Investor Relations cards</td><td>Aesthetic · trust</td><td><span class="sev l">Low</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 DEFINE ================= -->
+<section class="white" id="define">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">02 <span class="ph">· Define</span></p>
+      <h2>Four audiences, four very different reasons to visit.</h2>
+      <p class="lead">The content inventory shows who the site is already trying to serve. These aren't research personas. They're audience groups drawn from CBZ's own content, each with one main job the site should make easy.</p>
+    </div>
+
+    <div class="audiences rv">
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Everyday customers</h3>
+        <p>Individuals with a current, savings or SmartCash account. They come to do something and leave.</p>
+        <div class="job"><small>Main job</small>Log in, pay, withdraw or send money, fast.</div>
+      </div>
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Businesses</h3>
+        <p>SMEs and corporates comparing accounts, insurance cover and investment options across the group.</p>
+        <div class="job"><small>Main job</small>Understand what the group offers and who to talk to.</div>
+      </div>
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></div>
+        <h3>Diaspora</h3>
+        <p>Zimbabweans abroad who send money home or want an account they can manage remotely.</p>
+        <div class="job"><small>Main job</small>Open an account and send money home with confidence.</div>
+      </div>
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <h3>Investors</h3>
+        <p>Shareholders, analysts and media following CBZ, a listed group, through results and notices.</p>
+        <div class="job"><small>Main job</small>Find the latest results and announcements.</div>
+      </div>
+    </div>
+
+    <div class="insights">
+      <div class="ins rv">
+        <div class="n">01</div>
+        <h3>The smallest audience gets the most space.</h3>
+        <p>Investor notices appear in the homepage carousel and the sidebar of every inner page. Customers, the largest group by far, have to work around them.</p>
+      </div>
+      <div class="ins rv">
+        <div class="n">02</div>
+        <h3>Everything is promoted, so nothing is.</h3>
+        <p>Five equal pill buttons, two nav rows and a carousel all compete for attention. Without a hierarchy, visitors have to scan everything to find one thing.</p>
+      </div>
+      <div class="ins rv">
+        <div class="n">03</div>
+        <h3>The real value is buried.</h3>
+        <p>CBZ Pay via *230#, cardless withdrawals and SimpleSaver from US$2 are genuinely useful, but none of them appear on the first screen.</p>
+      </div>
+      <div class="ins rv">
+        <div class="n">04</div>
+        <h3>The brand voice is worth keeping.</h3>
+        <p>Lines like "Worry not. We've got you covered." are warm and confident. The problem is the presentation, not the brand, so the redesign keeps the red, the voice and the subsidiary names.</p>
+      </div>
+    </div>
+
+    <div class="hmw rv">
+      <p class="kicker">Problem statement</p>
+      <p class="ps">CBZ's customers come to do a specific task, but the site presents the whole group at once, so the task gets buried under everything else.</p>
+      <p class="hm"><b>How might we</b> let each audience reach its main job in one or two clicks, while still showing CBZ as a broad, trustworthy group?</p>
+    </div>
+
+    <div class="principles rv">
+      <div class="pr"><div class="l">Principle 1</div><h3>Tasks before brands</h3><p>Lead with what people come to do. The group story comes second.</p></div>
+      <div class="pr"><div class="l">Principle 2</div><h3>One message per screen</h3><p>No carousels. One headline and one primary action.</p></div>
+      <div class="pr"><div class="l">Principle 3</div><h3>Right content, right audience</h3><p>Shareholder content gets its own home, away from customer pages.</p></div>
+      <div class="pr"><div class="l">Principle 4</div><h3>Text is text</h3><p>Real, readable text on solid surfaces, never baked into images.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 STRUCTURE ================= -->
+<section id="structure">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">03 <span class="ph">· Structure</span></p>
+      <h2>Fix the architecture first, and the screens get simpler.</h2>
+      <p class="lead">Before designing a single component, I rebuilt the navigation around the group's businesses and moved every link to where its audience would look for it.</p>
+    </div>
+
+    <div class="navcmp rv">
+      <div class="navrow">
+        <div class="tag">Before<b>24</b></div>
+        <figure class="shot"><img src="assets/cbz/before-header.jpg" width="1440" height="203" alt="Original header: five pill buttons, a currency ticker, and two rows of navigation links." loading="lazy"></figure>
+      </div>
+      <div class="navrow after">
+        <div class="tag">After<b>10</b></div>
+        <figure class="shot"><img src="assets/cbz/after-header.jpg" width="1440" height="80" alt="Redesigned header: logo, eight section links, search and a single Internet Banking button." loading="lazy"></figure>
+      </div>
+    </div>
+    <p class="note rv">Count includes every link, button and data point visible in the header. After: logo, 8 sections, search, Internet Banking.</p>
+
+    <div class="ia">
+      <div class="ia-box rv">
+        <h3>Before</h3>
+        <p>Organised by internal teams and channels, with the same destinations listed in several places.</p>
+        <ul class="tree">
+          <li><b>Utility pills (5)</b><span>Zikicash · Internet Banking · Open Account · POP Verification · Chat</span></li>
+          <li><b>Secondary nav (8)</b><span>Home · About · Contact · Investor Relations · Branch Locator · IB Guide · Open Account · Ziki Mall</span></li>
+          <li><b>Primary nav (7)</b><span>Holdings · Foundation · Banking · Insurance · Investments · Agro-Business · Blog</span></li>
+          <li><b>Data ticker (4)</b><span>Currency rates · Business conditions · Datvest ETF NAV</span></li>
+          <li class="x"><b>Investor sidebar</b><span>Repeated on inner pages, including customer flows</span></li>
+        </ul>
+      </div>
+      <div class="ia-box rv">
+        <h3>After</h3>
+        <p>One row of businesses customers recognise, one key action, and corporate content in the footer and About.</p>
+        <ul class="tree">
+          <li class="hl"><b>Primary nav (8)</b><span>Home · Banking · Insurance · Investments · Agro · Properties · Blog · About</span></li>
+          <li class="hl"><b>One key action</b><span>Internet Banking, the most frequent return task</span></li>
+          <li><b>Search</b><span>For everything else</span></li>
+          <li><b>Footer · Quick Access</b><span>About · Banking · Group News · Investor Relations · Branches · Blog · Properties · Contact</span></li>
+          <li><b>Closing call to action</b><span>Open Account + toll-free 460/1, once, at the end of the page</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>Homepage content priority</h3><span class="tag">Top to bottom</span></div>
+    <div class="ladder rv">
+      <div class="first"><b>One promise</b>A single headline, one button, the group's brands</div>
+      <div><b>Tasks</b>Pay by phone, CBZ Touch, cardless, internet banking</div>
+      <div><b>Everyday services</b>Accounts, SimpleSaver, Touch, Remit</div>
+      <div><b>Trust</b>Since 1980, 40 branches, group breadth</div>
+      <div><b>Act</b>Open an account or call toll-free</div>
+      <div><b>Everything else</b>Footer: investors, news, branches</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 DESIGN ================= -->
+<section class="white" id="design">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">04 <span class="ph">· Design</span></p>
+      <h2>Seven decisions that turned the audit into screens.</h2>
+      <p class="lead">Each decision traces back to a finding and a principle. Before is on top or on the left, after below or on the right.</p>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 01 · Findings 1–3</div>
+        <h3>One header, one key action</h3>
+        <p>Five pill buttons, two nav rows and a ticker became a single row: eight sections named after the businesses, search, and one outlined Internet Banking button for the most common return visit.</p>
+        <p class="why"><b>Why:</b> with fewer choices, people decide faster (Hick's law). Duplicates like the second "Open Account" are gone rather than restyled.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">Before</span><img src="assets/cbz/before-header.jpg" width="1440" height="203" alt="Original crowded header." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">After</span><img src="assets/cbz/after-header.jpg" width="1440" height="80" alt="Redesigned one-row header." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 02 · Findings 4–5</div>
+        <h3>A single hero message instead of seven slides</h3>
+        <p>"A Modern Bank For A Modern Zimbabwe" sets the tone, one red Explore More button gives a clear next step, and a quiet row of group brands (CBZ Bank, CBZ Life, Datvest, CBZ Capital, Red Sphere Finance) does the carousel's job at a glance.</p>
+        <p class="why"><b>Why:</b> carousels hide most of their content. Here every visitor sees the whole message, and the text sits on a solid background with no translucent box.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">Before</span><img src="assets/cbz/before-home.jpg" width="1440" height="694" alt="Original hero carousel." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">After</span><img src="assets/cbz/after-home-crop.jpg" width="1440" height="694" alt="Redesigned static hero." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 03 · Insight 03</div>
+        <h3>Lead with what people come to do</h3>
+        <p>The first block below the hero answers "how do I bank?" with four tasks, each with a plain one-line explanation: pay by phone with *230#, CBZ Touch, cardless withdrawals with a one-time password, and internet banking.</p>
+        <p class="why"><b>Why:</b> these features were already CBZ's strongest selling points, but you had to dig to find them. Now they're the first content after the hero.</p>
+      </div>
+      <figure class="shot"><span class="tg a">After</span><img src="assets/cbz/after-tasks.jpg" width="1440" height="520" alt="Task block titled 'Banking that works wherever you are' with four cards: Pay by phone with CBZ Pay, CBZ Touch mobile banking, Cardless withdrawals, Internet Banking." loading="lazy"></figure>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 04 · Findings 6, 9</div>
+        <h3>Separate customers from shareholders</h3>
+        <p>Investor Relations, Group News and Branches moved into the footer's Quick Access. Group facts (founded 1980, 40 branches, total assets and deposits) live on the About page. Customer pages carry no shareholder sidebar.</p>
+        <p class="why"><b>Why:</b> investors know to look for "Investor Relations", while customers shouldn't have to scroll past it. Both groups now find their content in the place they'd expect.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">Before</span><img src="assets/cbz/before-investor.jpg" width="1440" height="686" alt="Original investor relations page with notice sidebar and placeholder thumbnails." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">After</span><img src="assets/cbz/after-about.jpg" width="1200" height="750" alt="Redesigned About page: 'Bank on a seasoned partner' with stats for 1980, 40 branches, total assets and customer deposits." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 05 · Principle 2</div>
+        <h3>One template, one primary action per business</h3>
+        <p>Every business page follows the same pattern: a label, a headline, one sentence, one red button and a photo, then product cards. Only the action changes: Open Account, Get a Quote, Start Investing, Contact Us.</p>
+        <p class="why"><b>Why:</b> once you've learned one page, you know them all. That keeps a sprawling group feeling like one coherent brand.</p>
+      </div>
+      <div class="grid4">
+        <figure class="shot"><img src="assets/cbz/after-banking.jpg" width="1200" height="750" alt="Banking page: 'Banking built around your life', Open Account." loading="lazy"></figure>
+        <figure class="shot"><img src="assets/cbz/after-insurance.jpg" width="1200" height="750" alt="Insurance page: 'Worry not. We've got you covered.', Get a Quote." loading="lazy"></figure>
+        <figure class="shot"><img src="assets/cbz/after-investments.jpg" width="1200" height="750" alt="Investments page: 'Diversify your investment portfolio', Start Investing." loading="lazy"></figure>
+        <figure class="shot"><img src="assets/cbz/after-about.jpg" width="1200" height="750" alt="About page: 'Bank on a seasoned partner', Contact Us." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 06 · Findings 7–8</div>
+        <h3>Readable text, solid surfaces, nothing floating</h3>
+        <p>Service cards put a photo above the text, never behind it. The three floating widgets became one closing call to action with Open Account and the toll-free number, placed once at the end of the page.</p>
+        <p class="why"><b>Why:</b> text over photos and fixed overlays were the main legibility and overlap problems in the audit. Solid cards fix both, and they hold up on small screens.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">Before</span><img src="assets/cbz/before-carousel.jpg" width="1440" height="682" alt="Original carousel cards with text over images." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">After</span><img src="assets/cbz/after-services.jpg" width="1440" height="530" alt="Redesigned 'Everyday banking services in one place' with four photo-topped cards." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 07 · Insight 04</div>
+        <h3>Keep what already worked</h3>
+        <p>The redesign isn't a rebrand. CBZ red, the "Worry not. We've got you covered." line, the "you can bank on" heritage story and every subsidiary name carry over. The difference is the calmer warm-grey canvas and clearer hierarchy around them.</p>
+        <p class="why"><b>Why:</b> customers already trust these elements. Redesigning the experience without throwing away that recognition lowers the risk of change.</p>
+      </div>
+      <figure class="shot"><span class="tg a">After</span><img src="assets/cbz/after-heritage.jpg" width="1440" height="420" alt="Heritage section: 'A financial group you can bank on' with a Since 1980 toggle, key facts and a photo of a mother and daughter with a piggy bank." loading="lazy"></figure>
+    </div>
+
+    <div class="sub-h rv"><h3>Mobile</h3><span class="tag">Designed down to 390px</span></div>
+    <div class="mobile-row rv">
+      <div class="phone2"><img src="assets/cbz/after-mobile.jpg" width="390" height="844" alt="Redesigned homepage on a 390px-wide phone." loading="lazy"></div>
+      <div class="d-txt">
+        <h3>The same hierarchy, stacked</h3>
+        <p>On a phone the navigation reduces to the logo and the Internet Banking button, so the most common return task stays one tap away. The headline, button and brand row stack above the photo, and the task cards fall into a single column.</p>
+        <p class="why"><b>Why:</b> CBZ's own headline products (CBZ Touch, *230# payments, cardless withdrawals) are phone-first, so the site has to be too.</p>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>Design system</h3><span class="tag">Tokens from the live build</span></div>
+    <div class="ds rv">
+      <div>
+        <div class="swatches">
+          <div class="sw"><div class="c" style="--c:#E4002B"></div><b>CBZ Red</b><span>#E4002B</span></div>
+          <div class="sw"><div class="c" style="--c:#0B2A5B"></div><b>Navy</b><span>#0B2A5B</span></div>
+          <div class="sw"><div class="c" style="--c:#151515"></div><b>Ink</b><span>#151515</span></div>
+          <div class="sw"><div class="c" style="--c:#EEEBE5"></div><b>Canvas</b><span>#EEEBE5</span></div>
+          <div class="sw"><div class="c" style="--c:#FFFFFF"></div><b>Panel</b><span>#FFFFFF</span></div>
+        </div>
+        <p class="note">The warm-grey canvas replaces flat white, so white panels and the red stand out without needing extra decoration. Red is reserved for actions and highlights.</p>
+      </div>
+      <div class="type-card">
+        <div class="f1">Space Grotesk</div><span>Headlines · 500–700 · tight tracking</span>
+        <div class="f2">Inter</div><span>Body and UI · 400–600</span>
+      </div>
+    </div>
+    <div class="patterns rv">
+      <div class="pattern"><div class="demo-btn">Open Account <i aria-hidden="true">↗</i></div><b>Pill button + arrow chip</b><span>One per screen, used for the primary action. Secondary buttons are ink or outlined.</span></div>
+      <div class="pattern"><div class="spacing" aria-hidden="true"><i style="height:4px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:42px"></i></div><b>4px spacing scale</b><span>Every gap uses one step of a 4 → 80px scale, which keeps the rhythm consistent across all pages.</span></div>
+      <div class="pattern"><b style="font-size:26px;font-family:var(--display);margin-bottom:10px">30px</b><b>Generous radius</b><span>Large rounded panels and cards soften a corporate brand and group related content.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 BUILD ================= -->
+<section class="dark" id="build">
+  <div class="wrap">
+    <div class="sec-intro rv" style="margin-bottom:0">
+      <p class="kicker">05 <span class="ph">· Build</span></p>
+      <h2>Designed in the browser, shipped as a working site.</h2>
+      <p class="lead">I built the redesign as real, responsive pages rather than static mockups, so every layout decision has been tested at real screen sizes, with real content and links.</p>
+      <div class="stack"><span>HTML</span><span>CSS custom properties</span><span>Vanilla JavaScript</span><span>Space Grotesk + Inter</span><span>Vercel</span></div>
+    </div>
+    <div class="build-grid rv">
+      <div class="bcard"><h3>8 pages, 1 system</h3><p>Home, Banking, Insurance, Investments, Agro, Properties, Blog and About all share one set of tokens and components.</p></div>
+      <div class="bcard"><h3>Tokens first</h3><p>Colours, a 4px spacing scale and the radius are CSS variables, so a brand change happens in one place.</p></div>
+      <div class="bcard"><h3>Real destinations</h3><p>Internet Banking, Open Account and Investor Relations link to CBZ's existing live services. Nothing is a dead end.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 VALIDATE ================= -->
+<section id="validate">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">06 <span class="ph">· Validate</span></p>
+      <h2>What I'd test before this went anywhere near production.</h2>
+      <p class="lead">An audit-led concept is a strong hypothesis, not a proven result. This is the plan I'd run with CBZ customers to measure whether the redesign actually works better.</p>
+    </div>
+    <div class="tbl-wrap rv" style="margin-top:0">
+      <table>
+        <thead><tr><th>Question</th><th>Method</th><th>Success looks like</th></tr></thead>
+        <tbody>
+          <tr><td><b>Can people find their task?</b></td><td>Tree test on old vs new navigation (e.g. "withdraw cash without your card")</td><td>Higher task success and more direct paths on the new tree</td></tr>
+          <tr><td><b>Is the first click right?</b></td><td>First-click test on both homepages</td><td>More first clicks on the correct target for internet banking and opening an account</td></tr>
+          <tr><td><b>Does it work on real phones?</b></td><td>5–8 moderated sessions with customers on their own devices</td><td>Tasks completed without help; no overlap or legibility issues</td></tr>
+          <tr><td><b>Do investors lose anything?</b></td><td>Short interviews with shareholders and analysts</td><td>Results and notices found within two clicks from the footer</td></tr>
+          <tr><td><b>Does it move the business?</b></td><td>A/B test or staged rollout with analytics</td><td>More account-opening starts, fewer support calls about logging in</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="signals rv">
+      <div class="sig"><h3><i style="--c:#1F7A55">✓</i>Done in this concept</h3>
+        <ul>
+          <li>Audit of the live site, findings rated by severity</li>
+          <li>New information architecture and homepage priority</li>
+          <li>8-page responsive build with a token-based system</li>
+        </ul>
+      </div>
+      <div class="sig"><h3><i style="--c:#B8001F">→</i>Next in scope</h3>
+        <ul>
+          <li>Rebuild the Internet Banking Guide as accessible text steps</li>
+          <li>Redesign the 12-step Diaspora application with labelled, saved steps</li>
+          <li>Full WCAG 2.2 AA pass, including keyboard and screen reader</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section class="dark" id="reflection">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">07 <span class="ph">· Reflection</span></p>
+      <h2>What this project taught me.</h2>
+    </div>
+    <div class="reflect rv">
+      <div class="rcard"><h3>What worked</h3>
+        <ul>
+          <li>Counting things. "24 header items" is more persuasive than "it feels cluttered".</li>
+          <li>Fixing the IA before the visuals made every screen simpler to design.</li>
+          <li>Building it for real exposed spacing and mobile issues a mockup would have hidden.</li>
+        </ul>
+      </div>
+      <div class="rcard"><h3>Limits</h3>
+        <ul>
+          <li>No access to CBZ's analytics, support data or customers, so the audit stands in for research.</li>
+          <li>The concept covers the marketing site, not internet banking or the account-opening app.</li>
+          <li>Banking compliance and legal content would shape some decisions in a real project.</li>
+        </ul>
+      </div>
+      <div class="rcard"><h3>If CBZ took it further</h3>
+        <ul>
+          <li>Start with analytics: which pages and tasks matter most, by audience.</li>
+          <li>Run the validation plan above before any visual polish.</li>
+          <li>Roll out section by section, measuring as each one goes live.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="north rv"><b>North-star metric</b><span>Share of visitors who complete their main task in two clicks or fewer</span></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="next">
+      <a href="index.html#work"><div class="lab">← Back to</div><div class="ttl">All work</div></a>
+      <a href="smapay_case_study.html" style="text-align:right"><div class="lab">Next case study</div><div class="ttl">SmartPay <span aria-hidden="true">→</span></div></a>
+    </div>
+    <div class="colo"><span>Nkosinamandla Moyo Sangweni</span><span>CBZ Holdings · Concept redesign · Not affiliated with CBZ</span><span>© 2026</span></div>
+  </div>
+</footer>
+
+<a class="nk-home" href="index.html#work" aria-label="Back to Nkosi's portfolio"><span aria-hidden="true">←</span><b>Nkosi.</b>Portfolio</a>
+
+<script>
+  // reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(e){ e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // reading progress + active phase in the top bar
+  (function(){
+    var bar = document.getElementById('progress');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.phase-nav a'));
+    var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.pageYOffset / max) * 100 : 0) + '%';
+      var mark = window.pageYOffset + window.innerHeight * 0.35, active = -1;
+      secs.forEach(function(s, i){ if(s && s.offsetTop <= mark) active = i; });
+      links.forEach(function(a, i){ a.classList.toggle('on', i === active); });
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // before / after slider — the range input drives a CSS variable, so it works with mouse, touch and keyboard
+  (function(){
+    var box = document.getElementById('compare');
+    if(!box) return;
+    var input = box.querySelector('input');
+    function set(){ box.style.setProperty('--pos', input.value + '%'); input.setAttribute('aria-valuetext', (100 - input.value) + '% of the redesign visible'); }
+    input.addEventListener('input', set);
+    set();
+  })();
+</script>
+</body>
+</html>
