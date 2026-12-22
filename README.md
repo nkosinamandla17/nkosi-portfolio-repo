@@ -16,6 +16,8 @@ Zimbabwe. The site leads with problem-solving and is organised into two departme
 | `train4work-case-study.html` | Train4Work Academy — brand identity system |
 | `delight-cheese-case-study.html` | Delight Cheese — brand & packaging |
 | `portfolio_1.html` | Graphic design portfolio — 7 print/brand projects |
+| `ultrajoy-case-study.html` | Ultrajoy — full UX process for a live Victoria Falls booking marketplace (featured) |
+| `assets/` | Screenshots used by the Ultrajoy card and case study |
 
 Every project on the landing page links out to these files, so keep them together.
 

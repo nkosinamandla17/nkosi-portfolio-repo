@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nkosinamandla Moyo Sangweni — Product Designer</title>
 <meta name="description" content="Product designer based in Zimbabwe. I turn tangled problems — fragmented payments, functional food nobody craved, a six-step publish flow — into products, brands and interfaces people actually use.">
+<meta name="theme-color" content="#F3F1EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nkosinamandla Moyo Sangweni — Product Designer">
+<meta property="og:description" content="I make complicated things feel obvious. Product, UX and brand work from Zimbabwe — Ultrajoy, SmartPay, SocialHub and more.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316171B'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%232740E6' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23F3F1EA'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -114,11 +120,22 @@
   @media (prefers-reduced-motion:reduce){.bar-avail .pulse{animation:none}}
 
   /* ---------- hero ---------- */
-  .hero{padding:96px 0 70px;position:relative}
+  .hero{padding:96px 0 70px;position:relative;overflow:hidden}
+  .hero-content{position:relative;z-index:1}
+  /* sits right of the sub/CTA and ends above the proof strip, so it never cuts off or sits under text */
+  .hero-canvas-wrap{position:absolute;top:330px;right:-6%;width:430px;height:430px;
+    z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+  .hero-canvas-wrap.ready{opacity:1}
+  .hero-canvas-wrap canvas{display:block;width:100%!important;height:100%!important}
+  @media (max-width:1180px){.hero-canvas-wrap{width:360px;height:360px;top:320px;right:-10%}.hero-canvas-wrap.ready{opacity:.8}}
+  @media (max-width:900px){.hero-canvas-wrap{width:300px;height:300px;top:330px;right:-16%}.hero-canvas-wrap.ready{opacity:.45}}
+  @media (max-width:760px){.hero-canvas-wrap{display:none}}
   .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;
     text-transform:uppercase;color:var(--ink-2);display:flex;gap:12px;align-items:center;
     flex-wrap:wrap;margin-bottom:34px}
-  .eyebrow .node{width:15px;height:15px}
+  .eyebrow .node{width:15px;height:15px;transform-style:preserve-3d;animation:spin3d 7s linear infinite}
+  @keyframes spin3d{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+  @media (prefers-reduced-motion:reduce){.eyebrow .node{animation:none}}
   .eyebrow .sep{width:20px;height:1px;background:var(--ink-3);opacity:.5}
   .mast{font-family:var(--disp);font-weight:700;letter-spacing:-.03em;
     font-size:clamp(46px,8.4vw,104px);line-height:.98;margin:0;max-width:14ch;overflow-wrap:break-word}
@@ -182,10 +199,14 @@
   .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
   .card{position:relative;background:var(--paper);border:1px solid var(--line);
     border-radius:6px;padding:30px 30px 26px;display:flex;flex-direction:column;
-    transition:.28s;overflow:hidden}
+    transition:transform .28s cubic-bezier(.4,0,.2,1),border-color .28s,box-shadow .28s;
+    overflow:hidden}
+  /* .reveal's transition would otherwise win and make the tilt lag at .7s */
+  .card.reveal.in{transition:opacity .7s ease,transform .28s cubic-bezier(.4,0,.2,1),border-color .28s,box-shadow .28s}
   .card::before{content:"";position:absolute;inset:0;background:
     radial-gradient(120% 80% at 100% 0%,var(--cobalt-soft),transparent 60%);opacity:0;transition:.28s}
-  .card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(22,23,27,.4)}
+  .card:hover{border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(22,23,27,.4)}
+  .card.no-tilt:hover{transform:translateY(-4px)}
   .card:hover::before{opacity:1}
   .card>*{position:relative}
   .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
@@ -214,6 +235,33 @@
   .card:hover .card-link{color:var(--cobalt)}
   .card-link .arw{transition:transform .22s}
   .card:hover .card-link .arw{transform:translateX(4px)}
+
+  /* featured live product — spans the grid, copy left, product shots right */
+  .card.feature{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.08fr;gap:44px;align-items:center;
+    padding:36px}
+  .feat-copy{display:flex;flex-direction:column;height:100%}
+  .live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt-ink);background:var(--cobalt-soft);
+    padding:5px 11px;border-radius:20px;margin-bottom:16px;align-self:flex-start}
+  .live .pulse{width:7px;height:7px;border-radius:50%;background:var(--cobalt);animation:pulse 2.6s infinite}
+  @media (prefers-reduced-motion:reduce){.live .pulse{animation:none}}
+  .feat-shot{position:relative;padding:0 9% 9% 0}
+  .feat-desk{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper-2);
+    box-shadow:0 30px 60px -36px rgba(22,23,27,.5)}
+  .feat-desk .chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line-2)}
+  .feat-desk .chrome i{width:8px;height:8px;border-radius:50%;background:var(--paper-3)}
+  .feat-desk .chrome span{margin-left:8px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+  .feat-shot img{display:block;width:100%;height:auto}
+  .feat-phone{position:absolute;right:0;bottom:0;width:27%;border:5px solid var(--ink);border-radius:18px;
+    overflow:hidden;background:var(--ink);box-shadow:0 24px 40px -20px rgba(22,23,27,.55);
+    transition:transform .4s cubic-bezier(.4,0,.2,1)}
+  .card.feature:hover .feat-phone{transform:translateY(-6px)}
+  .feat-skills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .feat-skills span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:4px 10px}
+  .live{white-space:nowrap}
+  @media (max-width:900px){.card.feature{grid-template-columns:1fr;gap:30px}.feat-shot{order:-1}}
+  @media (max-width:760px){.card.feature{padding:26px 22px}}
 
   /* ---------- about ---------- */
   .about{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:start}
@@ -281,7 +329,10 @@
   .dept{position:relative;background:#15120e;color:#ece4d6;border-radius:12px;padding:48px;
     overflow:hidden;border:1px solid rgba(236,228,214,.14);
     background-image:radial-gradient(120% 90% at 90% -12%,rgba(224,134,42,.16),transparent 55%);
-    display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:center}
+    display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:center;
+    transition:transform .32s cubic-bezier(.4,0,.2,1),border-color .32s}
+  .dept.reveal.in{transition:opacity .7s ease,transform .32s cubic-bezier(.4,0,.2,1),border-color .32s}
+  .dept:hover{border-color:rgba(224,134,42,.4)}
   .dept::before,.dept::after{content:"";position:absolute;width:18px;height:18px;
     border:1.6px solid #e0862a;opacity:.85;pointer-events:none}
   .dept::before{top:16px;left:16px;border-right:none;border-bottom:none}
@@ -406,6 +457,8 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero">
+    <div class="hero-canvas-wrap" id="heroCanvasWrap" aria-hidden="true"></div>
+    <div class="hero-content">
     <div class="eyebrow">
       <svg class="node" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
       <span>Product Designer</span><span class="sep"></span>
@@ -451,6 +504,7 @@
         <div class="proof-v"><span class="from">108px</span><span class="to-arw">→</span><span class="to">billboard</span></div>
         <div class="proof-cap">Identity that scales</div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -508,6 +562,40 @@
 
     <div class="work-grid">
 
+      <!-- ULTRAJOY — featured live product -->
+      <a class="card feature reveal" href="ultrajoy-case-study.html">
+        <div class="feat-copy">
+          <div class="card-top">
+            <span class="live"><span class="pulse"></span>Live product</span>
+            <div>
+              <div class="card-no">03 / P—01</div>
+              <div class="card-cat">Travel · Marketplace</div>
+            </div>
+          </div>
+          <h3 class="card-title">Ultrajoy Bookings</h3>
+          <p class="card-kick">A live two-sided marketplace for Victoria Falls, which I founded, designed and built end to end.</p>
+          <div class="ps">
+            <div class="ps-row"><span class="ps-tick prob">Problem</span><span class="ps-txt">Booking Victoria Falls was stuck in <b>WhatsApp and guesswork</b>: scattered prices, no instant confirmation, operators invisible online.</span></div>
+            <svg class="resolve card-resolve" viewBox="0 0 460 14" aria-hidden="true" preserveAspectRatio="none"><line class="prob" x1="2" y1="7" x2="200" y2="7"/><circle class="knot-r" cx="228" cy="7" r="7"/><circle class="knot" cx="228" cy="7" r="3"/><line class="sol" x1="256" y1="7" x2="458" y2="7"/></svg>
+            <div class="ps-row"><span class="ps-tick sol">Solved</span><span class="ps-txt">Search, compare and book with upfront prices, plus a portal for every provider. Live, ranking at <b>avg. position 1.3 on Google</b>, and the first provider booking is in.</span></div>
+          </div>
+          <div class="feat-skills">
+            <span>Full UX process</span><span>Two-sided marketplace</span><span>Personas &amp; IA</span><span>Shipped &amp; measured</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-meta">Founder · Product Design + Build · 2026<br>React · TypeScript · Convex</span>
+            <span class="card-link">Read case study <span class="arw">→</span></span>
+          </div>
+        </div>
+        <div class="feat-shot" aria-hidden="true">
+          <div class="feat-desk">
+            <div class="chrome"><i></i><i></i><i></i><span>ultrajoybooking.com</span></div>
+            <img src="assets/ultrajoy-desktop.jpg" alt="" width="1440" height="900" loading="lazy">
+          </div>
+          <div class="feat-phone"><img src="assets/ultrajoy-mobile.jpg" alt="" width="390" height="844" loading="lazy"></div>
+        </div>
+      </a>
+
       <!-- SMARTPAY -->
       <a class="card reveal" href="smapay_case_study.html">
         <div class="card-top">
@@ -517,7 +605,7 @@
             <path d="M30 37h14M38 33l6 4-6 4" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div>
-            <div class="card-no">03 / P—01</div>
+            <div class="card-no">04 / P—02</div>
             <div class="card-cat">Fintech · Product</div>
           </div>
         </div>
@@ -544,7 +632,7 @@
             <path d="M22 24l4 8M34 24l-4 8" stroke="var(--ink)" stroke-width="2"/>
           </svg>
           <div>
-            <div class="card-no">04 / P—02</div>
+            <div class="card-no">05 / P—03</div>
             <div class="card-cat">UX · Web App</div>
           </div>
         </div>
@@ -570,7 +658,7 @@
             <path d="M20 42h5M31 42h5" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
           </svg>
           <div>
-            <div class="card-no">05 / P—03</div>
+            <div class="card-no">06 / P—04</div>
             <div class="card-cat">Brand · Identity System</div>
           </div>
         </div>
@@ -597,7 +685,7 @@
             <path d="M40 22a6 6 0 01-8 8" fill="var(--cobalt)"/>
           </svg>
           <div>
-            <div class="card-no">06 / P—04</div>
+            <div class="card-no">07 / P—05</div>
             <div class="card-cat">Brand · Packaging</div>
           </div>
         </div>
@@ -893,6 +981,141 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && open) setOpen(false); });
     // close if resized up to desktop
     window.matchMedia('(min-width: 761px)').addEventListener('change', function(e){ if(e.matches && open) setOpen(false); });
+  })();
+
+  // ---------- 3d tilt (work cards + graphic dept panel) ----------
+  (function(){
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var els = document.querySelectorAll('.card, .dept');
+    if(reduceMotion || !fine){
+      // fall back to the simple hover lift
+      document.querySelectorAll('.card').forEach(function(el){ el.classList.add('no-tilt'); });
+      return;
+    }
+    els.forEach(function(el){
+      var frame = 0, lastE = null;
+      function apply(){
+        frame = 0;
+        var r = el.getBoundingClientRect();
+        var px = (lastE.clientX - r.left) / r.width;
+        var py = (lastE.clientY - r.top) / r.height;
+        // wide panels (feature card, dept) tilt less so their far edges don't swing
+        var k = Math.min(1, 560 / r.width);
+        var rx = (0.5 - py) * 6.5 * k;
+        var ry = (px - 0.5) * 8 * k;
+        el.style.transform = 'perspective(1100px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateZ(4px)';
+      }
+      function onMove(e){ lastE = e; if(!frame) frame = requestAnimationFrame(apply); }
+      function onLeave(){ if(frame){ cancelAnimationFrame(frame); frame = 0; } el.style.transform = ''; }
+      el.addEventListener('mousemove', onMove);
+      el.addEventListener('mouseleave', onLeave);
+    });
+  })();
+</script>
+
+<script type="module">
+  // ---------- 3d hero scene : particles resolving into a knot ----------
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+  (function(){
+    var wrap = document.getElementById('heroCanvasWrap');
+    if(!wrap) return;
+    if(window.matchMedia('(max-width: 760px)').matches) return;
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var canvas = document.createElement('canvas');
+    wrap.appendChild(canvas);
+
+    var renderer;
+    try{
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    }catch(e){ return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0, 0, 9.5);
+
+    // the "resolved" form — cobalt wireframe knot, echoing the site's resolve mark
+    var knotGeo = new THREE.TorusKnotGeometry(2.0, 0.5, 96, 7, 2, 3);
+    var knotMat = new THREE.MeshBasicMaterial({ color: 0x2740e6, wireframe: true, transparent: true, opacity: 0.32 });
+    var knot = new THREE.Mesh(knotGeo, knotMat);
+    scene.add(knot);
+
+    // the "unresolved" form — a scattered coral particle field drifting around it
+    var COUNT = 240;
+    var positions = new Float32Array(COUNT * 3);
+    for (var i = 0; i < COUNT; i++) {
+      var r = 4.3 + Math.random() * 2.4;
+      var theta = Math.random() * Math.PI * 2;
+      var phi = Math.acos(Math.random() * 2 - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta) - 2.4;
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    var particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    var particleMat = new THREE.PointsMaterial({ color: 0xec5a2e, size: 0.055, transparent: true, opacity: 0.7, sizeAttenuation: true });
+    var particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    var mouseX = 0, mouseY = 0, curRotX = 0, curRotY = 0;
+    window.addEventListener('pointermove', function(e){
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = (e.clientY / window.innerHeight) * 2 - 1;
+    }, { passive: true });
+
+    function resize(){
+      var w = wrap.clientWidth, h = wrap.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // reduced motion: one still frame, no loop
+    if (reduceMotion) {
+      knot.rotation.set(0.25, 0.6, 0);
+      renderer.render(scene, camera);
+      window.addEventListener('resize', function(){ renderer.render(scene, camera); });
+      wrap.classList.add('ready');
+      return;
+    }
+
+    // only animate while the hero is on screen and the tab is visible
+    var clock = new THREE.Clock();
+    var inView = true, raf = 0;
+    function shouldRun(){ return inView && !document.hidden; }
+    function start(){ if (!raf && shouldRun()) raf = requestAnimationFrame(animate); }
+    document.addEventListener('visibilitychange', start);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        inView = entries[0].isIntersecting;
+        start();
+      }).observe(wrap);
+    }
+
+    function animate(){
+      raf = 0;
+      if (!shouldRun()) return;
+      var t = clock.getElapsedTime();
+      knot.rotation.y = t * 0.18;
+      knot.rotation.x = Math.sin(t * 0.12) * 0.25;
+      particles.rotation.y = t * 0.05;
+      particles.rotation.x = t * 0.02;
+      curRotY += (mouseX * 0.35 - curRotY) * 0.04;
+      curRotX += (mouseY * 0.2 - curRotX) * 0.04;
+      scene.rotation.y = curRotY;
+      scene.rotation.x = curRotX;
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(animate);
+    }
+    start();
+    wrap.classList.add('ready');
   })();
 </script>
 </body>

@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ultrajoy — Product &amp; UX Case Study · Nkosinamandla Moyo Sangweni</title>
+<meta name="description" content="How I researched, designed and built Ultrajoy — a live two-sided booking marketplace for Victoria Falls, plus Client Studio, a workspace that turns one-time bookings into repeat guests.">
+<meta name="theme-color" content="#171513">
+<meta property="og:title" content="Ultrajoy — Product &amp; UX Case Study">
+<meta property="og:description" content="Full UX process for a live Victoria Falls booking marketplace: research, personas, IA, design system, build, results and iteration.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23EA6A1F'/%3E%3Ctext x='12' y='17' font-family='Georgia' font-size='14' font-weight='700' text-anchor='middle' fill='%23171513'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#EA6A1F;        /* brand accent — large type, fills, buttons (ink text on top) */
+    --orange-deep:#C4561A;   /* data marks on paper (>=3:1) */
+    --orange-text:#A8460F;   /* small orange text on paper (>=4.5:1) */
+    --orange-soft:#FCEBDD;
+    --ink:#171513;
+    --ink-2:#4A4540;
+    --ink-3:#7A736B;
+    --paper:#F6F3ED;
+    --paper-2:#EFEAE0;
+    --white:#FFFFFF;
+    --line:rgba(23,21,19,.12);
+    --line-2:rgba(23,21,19,.06);
+    --retention:#2F8F6B;
+    --travel:#2E7D8A;
+    --on-dark:#EDE7DD;
+    --on-dark-2:#B3AA9C;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
+  .narrow{max-width:720px}
+  :focus-visible{outline:2.5px solid var(--orange);outline-offset:3px;border-radius:3px}
+
+  /* ---------- type ---------- */
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange-text);
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 18px}
+  .kicker .ph{color:var(--ink-3)}
+  .dark .kicker{color:var(--orange)}
+  .dark .kicker .ph{color:var(--on-dark-2)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;margin:0}
+  h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;max-width:22ch}
+  h3{font-size:22px;line-height:1.2}
+  .lead{font-size:clamp(18px,2.1vw,20px);color:var(--ink-2);max-width:62ch;margin:20px 0 0}
+  .dark .lead{color:var(--on-dark-2)}
+  p{margin:0 0 16px}
+  .muted{color:var(--ink-3)}
+  .note{font-size:13.5px;color:var(--ink-3);margin-top:18px;max-width:80ch}
+  .dark .note{color:var(--on-dark-2)}
+
+  /* ---------- sections ---------- */
+  section{padding:104px 0;scroll-margin-top:60px}
+  .tint{background:var(--paper-2)}
+  .white{background:var(--white)}
+  .dark{background:var(--ink);color:var(--on-dark)}
+  .sec-intro{margin-bottom:52px}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:50;background:rgba(23,21,19,.92);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);color:var(--on-dark);border-bottom:1px solid rgba(237,231,221,.1)}
+  .top-in{display:flex;align-items:center;gap:22px;height:56px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:17px;text-decoration:none}
+  .logo i{width:26px;height:26px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;
+    font-style:normal;font-size:14px}
+  .phase-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .phase-nav::-webkit-scrollbar{display:none}
+  .phase-nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+    color:var(--on-dark-2);padding:7px 11px;border-radius:20px;white-space:nowrap;transition:color .2s,background .2s}
+  .phase-nav a:hover{color:var(--on-dark)}
+  .phase-nav a.on{color:var(--ink);background:var(--orange)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--orange);width:0}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--on-dark);padding:88px 0 0;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:#221F1B;
+    right:-180px;top:-260px}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(44px,7.4vw,92px);line-height:.98;letter-spacing:-.03em;max-width:13ch;margin-top:6px}
+  .hero h1 em{font-style:italic;color:var(--orange)}
+  .hero .lead{color:var(--on-dark-2);max-width:56ch}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border-top:1px solid rgba(237,231,221,.14)}
+  .facts div{padding:20px 20px 20px 0}
+  .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+  .facts dd{margin:0;font-size:15px;color:var(--on-dark)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:40px;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+  .btn-orange{background:var(--orange);color:var(--ink)}
+  .btn-orange:hover{transform:translateY(-2px)}
+  .btn-line{border-color:rgba(237,231,221,.3);color:var(--on-dark)}
+  .btn-line:hover{border-color:var(--orange)}
+  .hero-stage{position:relative;margin-top:64px;padding:0 6% 0 0}
+  .browser{background:#fff;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -10px 60px -20px rgba(0,0,0,.6)}
+  .browser .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#EDE8DF}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:#D5CEC2}
+  .browser .bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:#fff;
+    padding:3px 12px;border-radius:20px}
+  .phone{position:absolute;right:0;bottom:-40px;width:22%;min-width:120px;border:6px solid #0b0a09;border-radius:26px;
+    overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:#0b0a09}
+
+  /* ---------- tl;dr ---------- */
+  .tldr{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .tldr-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .tldr-list li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tldr-list > li > b{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-text);
+    font-weight:500;padding-top:3px}
+  .two-products{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+  .prod{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .prod .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:4px 10px;border-radius:20px;margin-bottom:14px}
+  .prod.p1 .tag{background:var(--orange-soft);color:var(--orange-text)}
+  .prod.p2 .tag{background:#E1F0EA;color:#1F6B4F}
+  .prod p{color:var(--ink-2);font-size:15.5px;margin:10px 0 0}
+
+  /* ---------- process rail ---------- */
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px}
+  .rail a{display:block;text-decoration:none;border:1px solid rgba(237,231,221,.16);border-radius:12px;padding:18px 16px;
+    transition:border-color .2s,transform .2s}
+  .rail a:hover{border-color:var(--orange);transform:translateY(-3px)}
+  .rail .n{font-family:var(--mono);font-size:11px;color:var(--orange)}
+  .rail .t{font-family:var(--serif);font-size:20px;font-weight:600;margin:6px 0 4px;color:var(--on-dark)}
+  .rail .d{font-size:13px;color:var(--on-dark-2);line-height:1.45}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .stat .v{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.02em}
+  .stat .k{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+  .stat .s{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:8px}
+  .dark .stat{background:#211E1A;border-color:rgba(237,231,221,.1)}
+  .dark .stat .v{color:var(--orange)}
+  .dark .stat .k{color:var(--on-dark)}
+  .dark .stat .s{color:var(--on-dark-2)}
+
+  /* ---------- problem cards ---------- */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pcard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px;position:relative}
+  .pcard .who{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--ink-2)}
+  .pcard .who::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--orange))}
+  .pcard h3{font-size:21px;margin-bottom:10px}
+  .pcard p{font-size:15.5px;color:var(--ink-2);margin:0}
+  .hmw{margin-top:30px;background:var(--ink);color:var(--on-dark);border-radius:16px;padding:34px 36px}
+  .hmw .kicker{color:var(--orange)}
+  .hmw p{font-family:var(--serif);font-size:clamp(21px,2.6vw,28px);line-height:1.32;margin:0;max-width:44ch}
+  .hmw p + p{margin-top:18px;padding-top:18px;border-top:1px solid rgba(237,231,221,.12)}
+  .hmw small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:8px}
+
+  /* ---------- methods ---------- */
+  .methods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .method{border-top:2px solid var(--ink);padding-top:16px}
+  .method .n{font-family:var(--mono);font-size:11px;color:var(--orange-text)}
+  .method h3{font-size:19px;margin:6px 0 8px}
+  .method p{font-size:14.5px;color:var(--ink-2);margin:0}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:14.5px}
+  th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  thead th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-3);background:var(--paper)}
+  tbody tr:last-child td{border-bottom:none}
+  td.us{background:#FFF6EE}
+  td b{font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ---------- positioning map ---------- */
+  .pos{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;margin-top:48px}
+  .pos svg{width:100%;height:auto;display:block}
+  .pos-txt h3{margin-bottom:12px}
+  .pos-txt ul{margin:0 0 22px;padding-left:20px;color:var(--ink-2)}
+  .pos-txt li{margin-bottom:8px}
+
+  /* ---------- insights ---------- */
+  .insights{counter-reset:ins;border-top:1px solid var(--line)}
+  .ins{display:grid;grid-template-columns:80px 1fr 1fr;gap:26px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+  .ins .n{font-family:var(--serif);font-size:40px;line-height:1;color:var(--orange-deep);font-weight:600}
+  .ins h3{font-size:22px}
+  .ins p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .ins .src{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+
+  /* ---------- markets ---------- */
+  .markets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .market{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .market b{font-family:var(--serif);font-size:18px;font-weight:600;display:block;margin-bottom:6px}
+  .market span{font-size:14px;color:var(--ink-2)}
+
+  /* ---------- personas ---------- */
+  .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .persona{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .persona-head{display:flex;gap:16px;align-items:center;padding:22px;background:var(--paper)}
+  .avatar{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);
+    font-weight:700;font-size:20px;color:#fff;background:var(--c)}
+  .persona-head h3{font-size:20px}
+  .persona-head .r{font-size:13.5px;color:var(--ink-2);line-height:1.35}
+  .persona-head .badge{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 8px;border-radius:20px;background:var(--c);color:#fff}
+  .persona-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .persona-body .meta{font-size:13px;color:var(--ink-3);margin-bottom:14px}
+  .persona-body h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin:0 0 8px}
+  .persona-body ul{margin:0 0 16px;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+  .persona-body li{margin-bottom:5px}
+  .quote{margin-top:auto;background:var(--orange-soft);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.4}
+
+  /* ---------- scamper ---------- */
+  .scamper{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .sc{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .sc .l{font-family:var(--serif);font-size:44px;line-height:1;color:var(--orange-deep);font-weight:700}
+  .sc h3{font-size:18px;margin:10px 0 8px}
+  .sc p{font-size:14px;color:var(--ink-2);margin:0}
+  .sc.out{background:var(--ink);color:var(--on-dark);border-color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end}
+  .sc.out .kicker{color:var(--orange);margin-bottom:10px}
+  .sc.out p{font-family:var(--serif);font-size:21px;line-height:1.25;color:var(--on-dark)}
+
+  /* ---------- flows / loops ---------- */
+  .loop{display:flex;align-items:stretch;gap:0;margin-top:22px;flex-wrap:wrap}
+  .loop .step{flex:1 1 0;min-width:130px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .loop .arrow{display:flex;align-items:center;padding:0 8px;color:var(--ink-3);font-size:18px}
+  .loop .num{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin:0 auto 10px;color:#fff;
+    font-family:var(--mono);font-size:13px;background:var(--c,var(--orange-deep))}
+  .loop b{display:block;font-size:15px}
+  .loop span{font-size:13px;color:var(--ink-3);line-height:1.35;display:block;margin-top:4px}
+  .flows{display:grid;gap:38px}
+  .flow h3{font-size:20px}
+  .flow > p{color:var(--ink-2);font-size:15.5px;margin:6px 0 0;max-width:70ch}
+
+  /* ---------- IA ---------- */
+  .ia{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .ia-box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .ia-box h3{font-size:20px;margin-bottom:4px}
+  .ia-box > p{font-size:14.5px;color:var(--ink-2);margin:0 0 18px}
+  .tree{list-style:none;margin:0;padding:0;font-size:14.5px}
+  .tree > li{padding:9px 0 9px 18px;border-left:2px solid var(--line);position:relative}
+  .tree > li::before{content:"";position:absolute;left:-2px;top:20px;width:12px;height:2px;background:var(--line)}
+  .tree li b{font-weight:600}
+  .tree li span{color:var(--ink-3);font-size:13px;display:block}
+  .tree .hl{border-left-color:var(--orange)}
+  .tree .hl::before{background:var(--orange)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;padding:8px 12px}
+  .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--orange))}
+
+  /* ---------- design decisions ---------- */
+  .decision{display:grid;grid-template-columns:1fr 1.45fr;gap:52px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+  .decision:first-of-type{border-top:none;padding-top:0}
+  .decision.flip{grid-template-columns:1.45fr 1fr}
+  .decision.flip .d-txt{order:2}
+  .d-txt .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-text)}
+  .d-txt h3{font-size:clamp(24px,2.8vw,30px);margin:8px 0 14px;line-height:1.15}
+  .d-txt p{color:var(--ink-2);font-size:16px}
+  .d-txt .why{font-size:14.5px;border-left:3px solid var(--orange);padding:2px 0 2px 14px;color:var(--ink-2);margin-top:18px}
+  .d-txt .why b{color:var(--ink)}
+  .shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -38px rgba(23,21,19,.55);background:#fff}
+  .shot.tall{max-height:620px;overflow:hidden}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--ink-3);margin-top:12px}
+  .shot-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .tag-row span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:20px;padding:4px 10px;color:var(--ink-2)}
+  .sub-h{display:flex;align-items:baseline;gap:16px;margin:72px 0 28px;padding-top:22px;border-top:2px solid var(--ink)}
+  .sub-h:first-child{margin-top:0}
+  .sub-h h3{font-size:clamp(24px,3vw,32px)}
+  .sub-h .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-left:auto}
+
+  /* ---------- design system ---------- */
+  .ds{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .sw .c{aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line);background:var(--c)}
+  .sw b{display:block;font-size:13.5px;margin-top:8px}
+  .sw span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .type-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .type-card .f1{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1}
+  .type-card .f2{font-family:var(--sans);font-size:26px;font-weight:600;margin-top:22px}
+  .type-card span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:6px}
+  .patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .pattern{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--white)}
+  .pattern b{display:block;font-size:15px;margin-bottom:4px}
+  .pattern span{font-size:14px;color:var(--ink-2)}
+
+  /* ---------- build ---------- */
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .stack span{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;border:1px solid rgba(237,231,221,.2);border-radius:30px;padding:9px 16px;color:var(--on-dark)}
+  .build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .bcard{background:#211E1A;border:1px solid rgba(237,231,221,.1);border-radius:14px;padding:24px}
+  .bcard h3{font-size:19px;color:var(--on-dark);margin-bottom:8px}
+  .bcard p{font-size:14.5px;color:var(--on-dark-2);margin:0}
+
+  /* ---------- results chart ---------- */
+  .results-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;margin-top:28px;align-items:start}
+  .chart-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 24px 18px;position:relative}
+  .chart-card h3{font-size:18px}
+  .chart-card .sub{font-size:13.5px;color:var(--ink-3);margin:4px 0 16px}
+  .chart-card svg{width:100%;height:auto;display:block;overflow:visible}
+  .chart-card .bar{fill:var(--orange-deep);transition:opacity .15s}
+  .chart-card .hit{fill:transparent;cursor:pointer}
+  .chart-card .hit:focus{outline:none}
+  .chart-card g.col:hover .bar,.chart-card g.col:focus-within .bar{fill:var(--orange-text)}
+  .chart-card .axis{stroke:var(--line);stroke-width:1}
+  .chart-card .grid{stroke:var(--line-2);stroke-width:1}
+  .chart-card .tick{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+  .chart-card .val{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--ink)}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on-dark);font-size:12.5px;line-height:1.35;
+    padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .12s}
+  .tip b{color:#fff}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .sig{border-radius:14px;padding:24px;border:1px solid var(--line);background:var(--white)}
+  .sig h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .sig h3 i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:var(--c)}
+  .sig ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+  .sig li{margin-bottom:7px}
+
+  /* ---------- iterate ---------- */
+  .iter{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .icard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .icard .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-text)}
+  .icard h3{font-size:22px;margin:8px 0 10px}
+  .icard p{color:var(--ink-2);font-size:15.5px;margin:0}
+  .pm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .pm .col{border-top:3px solid var(--c);background:var(--white);border-radius:0 0 14px 14px;padding:22px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pm h3{font-size:19px;margin-bottom:10px}
+  .pm ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+  .pm li{margin-bottom:7px}
+
+  /* ---------- business ---------- */
+  .biz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tier{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--white)}
+  .tier .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-text)}
+  .tier h3{font-size:20px;margin:6px 0 10px}
+  .tier ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink-2)}
+  .flowline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;font-weight:600;font-size:15px}
+  .flowline span{background:var(--white);border:1px solid var(--line);border-radius:30px;padding:9px 16px}
+  .flowline i{font-style:normal;color:var(--orange-deep)}
+
+  /* ---------- reflection ---------- */
+  .reflect{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rcard{background:#211E1A;border:1px solid rgba(237,231,221,.1);border-radius:14px;padding:26px}
+  .rcard h3{font-size:20px;color:var(--on-dark);margin-bottom:12px}
+  .rcard ul{margin:0;padding-left:18px;color:var(--on-dark-2);font-size:15px}
+  .rcard li{margin-bottom:8px}
+  .north{margin-top:28px;border:1px solid rgba(234,106,31,.4);border-radius:14px;padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .north b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+  .north span{font-family:var(--serif);font-size:clamp(19px,2.4vw,24px);color:var(--on-dark)}
+
+  /* ---------- footer ---------- */
+  .foot{padding:72px 0 110px;background:var(--paper)}
+  .next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:26px}
+  .next a{text-decoration:none}
+  .next .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .next .ttl{font-family:var(--serif);font-size:clamp(26px,3.6vw,40px);font-weight:600;display:flex;align-items:center;gap:14px}
+  .next a:hover .ttl{color:var(--orange-text)}
+  .colo{margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* ---------- back to portfolio (shared across case studies) ---------- */
+  .nk-home{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;
+    display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 13px;min-height:44px;
+    font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    color:#F3F1EA;background:rgba(22,23,27,.82);border:1px solid rgba(243,241,234,.18);border-radius:40px;
+    text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 12px 28px -14px rgba(0,0,0,.6);transition:background .2s,transform .2s}
+  .nk-home:hover{background:#2740E6;transform:translateX(-2px)}
+  .nk-home b{font-weight:600;color:#fff}
+  @media print{.nk-home,.top{display:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .rail{grid-template-columns:repeat(3,1fr)}
+    .stats,.methods,.markets{grid-template-columns:repeat(2,1fr)}
+    .scamper{grid-template-columns:repeat(2,1fr)}
+    .personas,.cards3,.build-grid,.reflect,.pm,.biz{grid-template-columns:1fr}
+    .tldr,.pos,.ds,.results-grid,.ia{grid-template-columns:1fr;gap:32px}
+    .decision,.decision.flip{grid-template-columns:1fr;gap:26px}
+    .decision.flip .d-txt{order:0}
+    .ins{grid-template-columns:60px 1fr}
+    .ins p.ex{grid-column:2}
+  }
+  @media (max-width:700px){
+    body{font-size:16px}
+    .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+    section{padding:72px 0}
+    .hero{padding-top:56px}
+    .facts{grid-template-columns:1fr 1fr}
+    .two-products,.signals,.iter{grid-template-columns:1fr}
+    .rail{grid-template-columns:repeat(2,1fr)}
+    .tldr-list li{grid-template-columns:1fr;gap:4px}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+    .patterns{grid-template-columns:1fr}
+    .shot-pair{grid-template-columns:1fr}
+    .loop{flex-direction:column}
+    .loop .arrow{justify-content:center;padding:6px 0;transform:rotate(90deg)}
+    .hmw{padding:26px 22px}
+    .logo span{display:none}
+    .sub-h{flex-wrap:wrap}
+    .sub-h .tag{margin-left:0}
+    .phone{bottom:-24px}
+  }
+  @media (max-width:420px){
+    .methods,.markets,.scamper{grid-template-columns:1fr}
+    .stats{gap:10px}
+    .stat{padding:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top"><i aria-hidden="true">U</i><span>Ultrajoy</span></a>
+    <nav class="phase-nav" aria-label="Case study sections">
+      <a href="#discover">Discover</a>
+      <a href="#define">Define</a>
+      <a href="#ideate">Ideate</a>
+      <a href="#design">Design</a>
+      <a href="#build">Build</a>
+      <a href="#results">Results</a>
+      <a href="#iterate">Iterate</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Product &amp; UX case study <span class="ph">· 2026 · Live product</span></p>
+    <h1>Book Victoria Falls, <em>instantly.</em></h1>
+    <p class="lead">Ultrajoy is a two-sided booking marketplace for Victoria Falls: safaris, scenic flights, Zambezi rafting, car hire and local guides, with upfront prices and instant confirmation. I founded it, ran the UX process end to end and built it. This is the full story, from research through results, including what didn't work yet.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Founder · Product design · Full-stack build</dd></div>
+      <div><dt>Scope</dt><dd>Research · IA · UX · UI · Design system · Build</dd></div>
+      <div><dt>Platform</dt><dd>Responsive web · provider portal · ops workspace</dd></div>
+      <div><dt>Stack</dt><dd>React · TypeScript · Convex · Firebase · Vercel</dd></div>
+    </dl>
+    <div class="hero-cta">
+      <a class="btn btn-orange" href="https://www.ultrajoybooking.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="#process">Jump to the process <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-stage">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>ultrajoybooking.com</span></div>
+        <img src="assets/ultrajoy-desktop.jpg" width="1440" height="900" alt="Ultrajoy homepage: 'Your Victoria Falls Safari Starts Here' with a location, date and service-type search bar over an elephant photograph.">
+      </div>
+      <div class="phone"><img src="assets/ultrajoy-mobile.jpg" width="390" height="844" alt="The same homepage on a phone, with the search fields stacked vertically."></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="white" id="overview">
+  <div class="wrap">
+    <div class="tldr">
+      <div class="rv">
+        <p class="kicker">00 <span class="ph">· Overview</span></p>
+        <h2>Tourism is booming. Booking is still broken.</h2>
+        <p class="lead">Zimbabwe welcomed 1.6M+ international arrivals in 2024, but booking a Victoria Falls activity still meant WhatsApp chats, hotel desks and guesswork. I set out to design the booking layer the destination was missing, for both the traveller and the small local operator.</p>
+      </div>
+      <ul class="tldr-list rv">
+        <li><b>Problem</b><span>Prices scattered across chats and agents; no instant confirmation; small operators invisible online.</span></li>
+        <li><b>Users</b><span>Independent leisure travellers, local operators (supply), and the agency team managing clients.</span></li>
+        <li><b>Solution</b><span>A Victoria Falls–first marketplace (discover → compare → book → manage) plus Client Studio, a workspace that turns one-time bookings into repeat guests.</span></li>
+        <li><b>Results</b><span>Live and indexed. Homepage ranks at <b>avg. position 1.3</b> on Google. First provider onboarded through the portal and received a booking. Traction is early, and I treat that honestly below.</span></li>
+      </ul>
+    </div>
+
+    <div class="two-products">
+      <div class="prod p1 rv">
+        <span class="tag">Product 1 · Live</span>
+        <h3>Ultrajoy Bookings</h3>
+        <p>The traveller-facing marketplace and provider portal. Search by where, when and what; compare verified local operators; book with upfront pricing in your own currency.</p>
+      </div>
+      <div class="prod p2 rv">
+        <span class="tag">Product 2 · Working prototype</span>
+        <h3>Ultrajoy Client Studio</h3>
+        <p>The operations workspace behind it. Feedback, retention, marketing and 24/7 travel support for every client, built around the idea that the booking is the beginning, not the end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS RAIL ================= -->
+<section class="dark" id="process" style="padding:80px 0">
+  <div class="wrap">
+    <p class="kicker">The UX process <span class="ph">· Double diamond, kept honest</span></p>
+    <h2 style="max-width:26ch">Diverge to understand both sides, converge on what matters, then ship and learn.</h2>
+    <p class="lead" style="margin-bottom:40px">I built real software rather than static mockups, so every phase ends in something people can actually use, and the results section uses real data instead of hypotheticals.</p>
+    <div class="rail">
+      <a href="#discover"><div class="n">01</div><div class="t">Discover</div><div class="d">Market, competitors, stakeholder interviews</div></a>
+      <a href="#define"><div class="n">02</div><div class="t">Define</div><div class="d">Insights, users, personas, problem statement</div></a>
+      <a href="#ideate"><div class="n">03</div><div class="t">Ideate</div><div class="d">SCAMPER, core loops, information architecture</div></a>
+      <a href="#design"><div class="n">04</div><div class="t">Design</div><div class="d">Key decisions, UI, design system</div></a>
+      <a href="#build"><div class="n">05</div><div class="t">Build &amp; test</div><div class="d">Ship live, measure with Search Console</div></a>
+      <a href="#iterate"><div class="n">06</div><div class="t">Iterate</div><div class="d">Post-mortem, changes, what's next</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 DISCOVER ================= -->
+<section id="discover">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">01 <span class="ph">· Discover</span></p>
+      <h2>Demand is here. Booking infrastructure hasn't caught up.</h2>
+      <p class="lead">I started with the market, then the people on each side of a booking, then the products they currently use. Four research methods fed the work.</p>
+    </div>
+
+    <div class="methods rv">
+      <div class="method"><span class="n">M1</span><h3>Desk research</h3><p>Zimbabwe Tourism Authority arrivals, receipts and source markets; Victoria Falls visitor volumes; airport and route expansion.</p></div>
+      <div class="method"><span class="n">M2</span><h3>Stakeholder interviews</h3><p>Stakeholder framing of how bookings, follow-ups and marketing actually happen today, on both sides of the marketplace.</p></div>
+      <div class="method"><span class="n">M3</span><h3>Competitive analysis</h3><p>Five direct competitors, global and local, reviewed from their public sites, plus the informal WhatsApp and walk-in channel.</p></div>
+      <div class="method"><span class="n">M4</span><h3>Behavioural data</h3><p>After launch: Google Search Console queries, impressions, clicks and devices, used to test assumptions against reality.</p></div>
+    </div>
+
+    <h3 style="margin:64px 0 20px">The market context</h3>
+    <div class="stats rv">
+      <div class="stat"><div class="v">US$1.18B</div><div class="k">Zimbabwe tourism receipts</div><div class="s">2024</div></div>
+      <div class="stat"><div class="v">394,681</div><div class="k">Victoria Falls visitors</div><div class="s">2024</div></div>
+      <div class="stat"><div class="v">295,084</div><div class="k">International visitors</div><div class="s">2024</div></div>
+      <div class="stat"><div class="v">+71%</div><div class="k">Arrivals from Australia / NZ, the fastest-growing region</div><div class="s">2024</div></div>
+    </div>
+    <p class="note">Sources: Zimbabwe Tourism Authority figures as reported by the U.S. Commercial Service; Zimbabwe tourism reporting for Victoria Falls volumes. Used as market context, not as a claimed addressable market. Q1 2025: Victoria Falls Rainforest recorded 61,139 visitors (+2.4% YoY), with international visitors up about 8%.</p>
+
+    <h3 style="margin:64px 0 20px">Three sides, three broken experiences</h3>
+    <div class="cards3 rv">
+      <div class="pcard" style="--c:var(--orange)">
+        <div class="who">Travellers</div>
+        <h3>Booking by guesswork</h3>
+        <p>Prices are unclear and scattered across WhatsApp chats, hotel desks and informal agents. There's no instant confirmation, and no easy way to compare options or trust what you're booking.</p>
+      </div>
+      <div class="pcard" style="--c:var(--travel)">
+        <div class="who">Operators</div>
+        <h3>Invisible online</h3>
+        <p>Small safari, rafting, car-hire and guide businesses have no easy way to reach travellers online or manage bookings without manual back-and-forth.</p>
+      </div>
+      <div class="pcard" style="--c:var(--retention)">
+        <div class="who">Agency teams</div>
+        <h3>The booking is the finish line</h3>
+        <p>A guest has an incredible trip, then is never contacted again. Client work is scattered across spreadsheets, DMs and inboxes, so feedback, reviews and repeat bookings slip through.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:64px 0 20px">Competitive analysis</h3>
+    <div class="tbl-wrap rv">
+      <table>
+        <thead><tr><th>Competitor</th><th>Type</th><th>What they do well</th><th>Gap Ultrajoy can own</th></tr></thead>
+        <tbody>
+          <tr><td><b>Viator</b></td><td>Global marketplace</td><td>Huge catalogue of guided tours, trusted brand, instant booking</td><td>Broad, not Victoria Falls–deep; no local relationships or travel-info support</td></tr>
+          <tr><td><b>GetYourGuide</b></td><td>Global marketplace</td><td>Large review base; ranks by popularity, ratings and availability</td><td>Rankings also reflect supplier commissions, so small local operators can struggle to surface</td></tr>
+          <tr><td><b>Discover Victoria Falls</b></td><td>Local agency</td><td>One contact point for stays + activities; donates 5% of bookings to local causes</td><td>Agency-style one-stop shop, not a marketplace where travellers compare operators</td></tr>
+          <tr><td><b>Victoria Falls Activities Centre</b></td><td>Local operator</td><td>Full range of local tours, multi-activity discounts, hotel pickups</td><td>Sells its own tours; Ultrajoy aggregates many operators plus cars and guides</td></tr>
+          <tr><td><b>Tamuka Travel</b></td><td>Local operator</td><td>Strong TripAdvisor reviews; "book direct &amp; save"; free guide on bundles</td><td>Operator-led; travellers can't compare several operators in one place</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Based on each competitor's public website or search listing (Oct 2026). Gaps are my positioning assessment.</p>
+
+    <div class="pos rv">
+      <figure>
+        <svg viewBox="0 0 520 440" role="img" aria-labelledby="posT posD">
+          <title id="posT">Positioning map</title>
+          <desc id="posD">Horizontal axis: local Victoria Falls depth and operator relationships. Vertical axis: self-serve online booking and instant confirmation. Viator and GetYourGuide sit high on booking but low on local depth. Local operator sites sit high on depth but mid-low on booking. WhatsApp and walk-in desks are low on booking. Ultrajoy sits top right: high on both.</desc>
+          <rect x="40" y="10" width="470" height="380" fill="#fff" stroke="rgba(23,21,19,.12)"/>
+          <rect x="275" y="10" width="235" height="190" fill="#FFF1E6"/>
+          <line x1="275" y1="10" x2="275" y2="390" stroke="rgba(23,21,19,.14)" stroke-dasharray="4 5"/>
+          <line x1="40" y1="200" x2="510" y2="200" stroke="rgba(23,21,19,.14)" stroke-dasharray="4 5"/>
+          <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600" fill="#171513" text-anchor="middle">
+            <circle cx="140" cy="80" r="18" fill="#171513"/><text x="140" y="120">Viator · GetYourGuide</text>
+            <circle cx="420" cy="80" r="20" fill="#EA6A1F" stroke="#fff" stroke-width="3"/><text x="420" y="122">Ultrajoy</text>
+            <circle cx="370" cy="260" r="18" fill="#2E7D8A"/><text x="370" y="300">Local operator &amp; agency sites</text>
+            <circle cx="290" cy="345" r="16" fill="#9A9187"/><text x="300" y="380" text-anchor="start" dx="-4">WhatsApp · walk-in</text>
+          </g>
+          <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#7A736B">
+            <text x="40" y="412">Local depth &amp; operator relationships →</text>
+            <text x="0" y="0" transform="translate(26 390) rotate(-90)">Self-serve booking &amp; instant confirmation →</text>
+          </g>
+        </svg>
+      </figure>
+      <div class="pos-txt">
+        <h3>The gap: local depth <em>and</em> instant booking</h3>
+        <ul>
+          <li>Global platforms have instant booking but lack on-the-ground operator relationships.</li>
+          <li>Local operators have the relationships but no multi-vendor platform; most sell only their own packages.</li>
+          <li>WhatsApp and walk-in desks are local but slow, enquiry-based and opaque on price.</li>
+        </ul>
+        <p class="muted" style="font-size:15px">Nobody occupied the top-right quadrant, so that's where I positioned the product: one place to compare local operators, cars and guides, with instant confirmation and travel info alongside the booking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 DEFINE ================= -->
+<section class="white" id="define">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">02 <span class="ph">· Define</span></p>
+      <h2>Four insights that shaped everything.</h2>
+      <p class="lead">I synthesised the research into insights, then turned each one into a design principle so it could actually change the product.</p>
+    </div>
+
+    <div class="insights rv">
+      <div class="ins"><span class="n">01</span><div><h3>Trust is the currency.</h3><span class="src">Interviews · competitive scan</span></div><p class="ex">Travellers commit when they feel someone reputable has their back, especially on visas and border logistics. <b>Principle:</b> verified operators, upfront prices and real travel info on the same site as the booking.</p></div>
+      <div class="ins"><span class="n">02</span><div><h3>Fragmentation is the real enemy.</h3><span class="src">Interviews · desk research</span></div><p class="ex">Travellers bounce between chats and agents; operators and agency teams switch between five tools. <b>Principle:</b> one place per user: one search for travellers, one portal per provider, one workspace for the team.</p></div>
+      <div class="ins"><span class="n">03</span><div><h3>The booking is a beginning, not an end.</h3><span class="src">Interviews · retention research</span></div><p class="ex">Retention, not acquisition, is where operators leave the most money on the table; it can be up to ~5× cheaper to keep a guest than to win a new one. <b>Principle:</b> design the loop after the trip, not just the checkout.</p></div>
+      <div class="ins"><span class="n">04</span><div><h3>A marketplace is only as good as its supply.</h3><span class="src">Post-launch data</span></div><p class="ex">A traveller who lands on an empty category leaves. <b>Principle:</b> make listing effortless and free for providers, and design honest empty states that recruit supply.</p></div>
+    </div>
+
+    <h3 style="margin:64px 0 6px">Target users</h3>
+    <p class="muted" style="max-width:70ch">Primary group: independent leisure travellers (couples, families and adventure/safari travellers) booking activities for a Victoria Falls trip, often alongside a lodge or hotel stay. They find trips through Google and Instagram searches for "things to do in Victoria Falls", hotel and Airbnb host referrals, regional tour operators and TripAdvisor.</p>
+    <div class="markets rv">
+      <div class="market"><b>South Africa &amp; region</b><span>Largest volume; Zimbabwe's #1 source market</span></div>
+      <div class="market"><b>UK &amp; Germany</b><span>Boosted by new direct flights to Victoria Falls</span></div>
+      <div class="market"><b>USA</b><span>Steady long-haul growth</span></div>
+      <div class="market"><b>Australia / NZ</b><span>Fastest-growing region, +71% in 2024</span></div>
+    </div>
+
+    <h3 style="margin:64px 0 6px">Personas: designing for an ecosystem, not one user</h3>
+    <p class="muted" style="max-width:70ch;margin-bottom:26px">Three people had to win for the platform to work: the traveller at the end of the chain, the business being booked, and the team running it.</p>
+    <div class="personas rv">
+      <article class="persona" style="--c:#2F8F6B">
+        <div class="persona-head"><div class="avatar" aria-hidden="true">SB</div><div><h3>Sarah Bennett</h3><div class="r">Adventure traveller · UK</div><span class="badge">End customer</span></div></div>
+        <div class="persona-body">
+          <div class="meta">32 · London · first Africa trip</div>
+          <h4>Goals</h4><ul><li>Book a trusted Southern Africa trip</li><li>Clear answers on visas &amp; borders</li></ul>
+          <h4>Frustrations</h4><ul><li>Scattered info; unsure who to trust</li><li>Fear of logistical surprises</li></ul>
+          <p class="quote">"I just want to know it's legit — and that someone's got my back."</p>
+        </div>
+      </article>
+      <article class="persona" style="--c:#2E7D8A">
+        <div class="persona-head"><div class="avatar" aria-hidden="true">TM</div><div><h3>Tendai Moyo</h3><div class="r">Owner · Safari lodge, Victoria Falls</div><span class="badge">Provider</span></div></div>
+        <div class="persona-body">
+          <div class="meta">44 · Victoria Falls · 18-room lodge</div>
+          <h4>Goals</h4><ul><li>Fill rooms year-round; earn repeat guests</li><li>Get found online, grow reviews</li></ul>
+          <h4>Frustrations</h4><ul><li>Guests vanish after checkout</li><li>No time or system for marketing</li></ul>
+          <p class="quote">"My guests have an amazing time — then I never hear from them again."</p>
+        </div>
+      </article>
+      <article class="persona" style="--c:#C4561A">
+        <div class="persona-head"><div class="avatar" aria-hidden="true">RC</div><div><h3>Rudo Chikafu</h3><div class="r">Client Success Manager · Ultrajoy</div><span class="badge">Primary ops user</span></div></div>
+        <div class="persona-body">
+          <div class="meta">29 · Harare · manages 6 clients</div>
+          <h4>Goals</h4><ul><li>See what every client needs today, fast</li><li>Show clients real results</li></ul>
+          <h4>Frustrations</h4><ul><li>Work scattered across tools &amp; DMs</li><li>Feedback and follow-ups slip through</li></ul>
+          <p class="quote">"I need one screen that tells me what every client needs today."</p>
+        </div>
+      </article>
+    </div>
+    <p class="note">Personas are synthesised from stakeholder interviews and secondary research.</p>
+
+    <div class="hmw rv">
+      <div class="kicker">Problem statements</div>
+      <p><small>Marketplace</small>How might we let a first-time visitor discover, compare and confidently book Victoria Falls experiences in minutes, without a single WhatsApp message?</p>
+      <p><small>Relationships</small>How might we help a tourism team turn one-time bookings into lasting relationships, while managing many clients from a single, calm workspace?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 IDEATE ================= -->
+<section id="ideate">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">03 <span class="ph">· Ideate</span></p>
+      <h2>SCAMPER: reinventing how Victoria Falls gets booked.</h2>
+      <p class="lead">I used SCAMPER to push past "a copy of Viator for Zimbabwe" and find where a local product could genuinely do things differently.</p>
+    </div>
+    <div class="scamper rv">
+      <div class="sc"><div class="l">S</div><h3>Substitute</h3><p>Replace WhatsApp chats, phone calls and walk-in desks with instant online booking and confirmation.</p></div>
+      <div class="sc"><div class="l">C</div><h3>Combine</h3><p>Bundle activities, car hire, local guides and 24/7 travel info into one trip-planning flow.</p></div>
+      <div class="sc"><div class="l">A</div><h3>Adapt</h3><p>Adapt the instant-confirmation, review-led model of global marketplaces to small local operators.</p></div>
+      <div class="sc"><div class="l">M</div><h3>Modify</h3><p>Magnify trust: verified operators, upfront transparent pricing and real traveller reviews on every listing.</p></div>
+      <div class="sc"><div class="l">P</div><h3>Put to another use</h3><p>Reuse Client Studio tools (feedback forms, follow-ups) to help operators turn bookings into repeat guests.</p></div>
+      <div class="sc"><div class="l">E</div><h3>Eliminate</h3><p>Remove back-and-forth, hidden prices and upfront listing fees (a pay-per-booking model).</p></div>
+      <div class="sc"><div class="l">R</div><h3>Reverse</h3><p>Flip distribution: hotels, lodges and agents refer guests through partner links, not just travellers searching alone.</p></div>
+      <div class="sc out"><div class="kicker">Outcome</div><p>A local-first marketplace: instant, transparent and trusted.</p></div>
+    </div>
+
+    <div class="sub-h rv"><h3>Core flows &amp; loops</h3><span class="tag">Designed before any screen</span></div>
+    <div class="flows">
+      <div class="flow rv">
+        <h3>Traveller journey</h3>
+        <p>Every screen maps to one stage, so I could check that no stage relied on leaving the site.</p>
+        <div class="loop">
+          <div class="step" style="--c:#C4561A"><div class="num">1</div><b>Discover</b><span>Search by location, date, service</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#C4561A"><div class="num">2</div><b>Compare</b><span>Verified operators, upfront prices</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#C4561A"><div class="num">3</div><b>Book</b><span>Instant confirmation, own currency</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#C4561A"><div class="num">4</div><b>Manage</b><span>Bookings, travel info, support</span></div>
+        </div>
+      </div>
+      <div class="flow rv">
+        <h3>Retention flywheel (Client Studio)</h3>
+        <p>A great experience becomes data, data becomes an action, and the action becomes repeat business.</p>
+        <div class="loop">
+          <div class="step" style="--c:#C4561A"><div class="num">1</div><b>Experience</b><span>Guest completes a trip</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#2E7D8A"><div class="num">2</div><b>Feedback</b><span>Form collects a response</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#3D63A8"><div class="num">3</div><b>Insight</b><span>AI summarises themes</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#2F8F6B"><div class="num">4</div><b>Follow-up</b><span>Re-engage, ask for a review</span></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step" style="--c:#C4561A"><div class="num">5</div><b>Repeat</b><span>Rebooking &amp; referral</span></div>
+        </div>
+      </div>
+      <div class="flow rv">
+        <h3>Marketplace flywheel</h3>
+        <p>A two-sided marketplace needs enough quality inventory to make each traveller visit useful, so supply comes first.</p>
+        <div class="loop">
+          <div class="step"><b>More providers</b></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><b>Useful inventory</b></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><b>Organic demand</b></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><b>More bookings</b></div><div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><b>Provider ROI</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>Information architecture</h3><span class="tag">Navigation mirrors the business</span></div>
+    <div class="ia rv">
+      <div class="ia-box">
+        <h3>Ultrajoy Bookings</h3>
+        <p>Organised by what a traveller is trying to book, with supply-side entry points kept visible in the main nav.</p>
+        <ul class="tree">
+          <li class="hl"><b>Explore</b><span>Home search: location · date · service type</span></li>
+          <li><b>Activities</b><span>Helicopter flights, rafting, cruises, game drives, packages</span></li>
+          <li><b>Car Rentals</b><span>Filter by type · owners list their own car</span></li>
+          <li><b>Guides Hub</b><span>Guide portfolios, lessons, specialties</span></li>
+          <li><b>Travel Info</b><span>Visas, fees, documents, what to pack</span></li>
+          <li class="hl"><b>Become a Provider / Guide Login</b><span>One account → a personal provider portal</span></li>
+          <li><b>Currency selector</b><span>Prices in the traveller's own currency</span></li>
+        </ul>
+      </div>
+      <div class="ia-box">
+        <h3>Client Studio</h3>
+        <p>Rather than a generic CRM, the nav mirrors the four services the team delivers, so the mental model matches the business model.</p>
+        <div class="chips">
+          <span class="chip" style="--c:#C4561A">Dashboard</span>
+          <span class="chip" style="--c:#3D63A8">Clients</span>
+          <span class="chip" style="--c:#2F8F6B">Work Board</span>
+          <span class="chip" style="--c:#C4561A">Services</span>
+          <span class="chip" style="--c:#2E7D8A">Travel Desk</span>
+          <span class="chip" style="--c:#3D63A8">Social Analytics</span>
+          <span class="chip" style="--c:#2F8F6B">Content &amp; Scheduling</span>
+          <span class="chip" style="--c:#C4561A">Forms &amp; Follow-ups</span>
+          <span class="chip" style="--c:#C4561A">AI Assistant</span>
+        </div>
+        <p style="margin:20px 0 0;font-size:14.5px;color:var(--ink-2)">The four services are Customer Experience, Retention, Marketplace Marketing and Travel Information. Each has its own colour accent across the UI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 DESIGN ================= -->
+<section class="white" id="design">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">04 <span class="ph">· Design</span></p>
+      <h2>Key design decisions, and why.</h2>
+      <p class="lead">Each decision traces back to an insight from Define. The screenshots are from the live product and the working Client Studio prototype.</p>
+    </div>
+
+    <div class="sub-h rv"><h3>Ultrajoy Bookings</h3><span class="tag">Live · ultrajoybooking.com</span></div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <span class="n">Decision 01</span>
+        <h3>Three questions, one search bar</h3>
+        <p>The homepage asks exactly three things: <b>where</b>, <b>when</b> and <b>what</b>. That replaces the opening WhatsApp exchange ("Hi, what do you have on Saturday?") with a single action. On mobile the fields stack into full-width, thumb-sized inputs.</p>
+        <p class="why"><b>Why:</b> fragmentation (insight 02). The first screen has to do the job a chat used to do, or travellers go back to the chat.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy-desktop.jpg" width="1440" height="900" loading="lazy" alt="Homepage search with Location, Date and Service Type fields and an orange Search button."></div><figcaption>Homepage: one search for every kind of booking.</figcaption></figure>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <span class="n">Decision 02</span>
+        <h3>Price and proof on the card itself</h3>
+        <p>Every experience card shows the category, operator name, rating with review count, duration and price per day <b>before</b> you click. Real operators (Shearwater, Zambezi Helicopter Company, Wild Horizons) appear under their own names.</p>
+        <p class="why"><b>Why:</b> trust (insight 01). Price-on-enquiry is exactly what travellers complained about, so the card answers "how much, from whom, is it good?" at a glance.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy/experiences.jpg" width="1400" height="778" loading="lazy" alt="Featured Experiences grid: Shearwater Victoria Falls from $85 to $170 per day rated 5 from 500+ reviews, Zambezi Helicopter Company $150 per day, Wild Horizons Adventures $80 to $175 per day."></div><figcaption>Featured experiences: category, operator, rating and price up front.</figcaption></figure>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <span class="n">Decision 03</span>
+        <h3>Travel info as part of the product</h3>
+        <p>Visa categories, typical fees, eVisa vs. visa-on-arrival, and documents to carry all sit inside the booking site, with a clear warning to confirm rules with official sources.</p>
+        <p class="why"><b>Why:</b> trust (insight 01). Sarah's biggest fear is a logistical surprise. Answering it next to the booking removes a reason to hesitate, and it's something global marketplaces don't do.</p>
+      </div>
+      <figure><div class="shot tall"><img src="assets/ultrajoy/travel-info.jpg" width="960" height="1520" loading="lazy" alt="Travel Info for Zimbabwe page listing visa categories A, B and C, a table of typical visa fees, and options to apply online or on arrival."></div><figcaption>Travel Info: visa categories, fees and documents in one place.</figcaption></figure>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <span class="n">Decision 04</span>
+        <h3>Guides as people, not listings</h3>
+        <p>The Guides Hub gives each guide a portfolio of lessons and articles (photography, tracking, conservation, cultural heritage), filterable by specialty. Travellers can judge a guide's expertise before booking them.</p>
+        <p class="why"><b>Why:</b> trust (insight 01) and supply (insight 04). Content gives guides a reason to join and a way to stand out without paying for placement.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy/guides-hub.jpg" width="1400" height="1089" loading="lazy" alt="Guide Portfolios and Learning Hub with specialty filters and lesson cards such as 'Mastering Safari Photography: Golden Hour Techniques'."></div><figcaption>Guides Hub: portfolios and lessons, filtered by specialty.</figcaption></figure>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <span class="n">Decision 05</span>
+        <h3>Empty states that recruit supply</h3>
+        <p>Car Rentals has type filters and a permanent "List Your Car" action. When a category is empty, the page doesn't look broken: it says "Be the first to list yours" and puts the provider call-to-action at the centre. Every provider who signs up gets their own portal for listings, bookings, profile and portfolio.</p>
+        <p class="why"><b>Why:</b> supply (insight 04). In a young marketplace, the empty state is seen more often than the full one, so it has to work as an onboarding screen.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy/cars-empty-state.jpg" width="1400" height="933" loading="lazy" alt="Car Rentals page with vehicle-type filters, an empty state reading 'No cars listed yet. Be the first to list yours!' and an orange 'Have a Car to Rent Out?' banner."></div><figcaption>Car Rentals: filters, a "List Your Car" action and a recruiting empty state.</figcaption></figure>
+    </div>
+
+    <div class="sub-h rv"><h3>Ultrajoy Client Studio</h3><span class="tag">Working prototype</span></div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <span class="n">Decision 06</span>
+        <h3>A calm home base</h3>
+        <p>The dashboard answers one question, "what needs my attention?", with live KPIs, per-service health bars and a recent-activity feed, so the team starts each day oriented.</p>
+        <p class="why"><b>Why:</b> Rudo's quote, almost word for word: "one screen that tells me what every client needs today."</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy/cs-dashboard.jpg" width="1200" height="776" loading="lazy" alt="Client Studio dashboard with KPI tiles, service-health progress bars for four services, and a recent-activity feed."></div><figcaption>Dashboard: KPIs, per-service health and activity at a glance.</figcaption></figure>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <span class="n">Decision 07</span>
+        <h3>Close the loop</h3>
+        <p>Feedback and intake forms are built in minutes, shared with guests by link, and every response can become a follow-up task with one click. A live backend collects real responses.</p>
+        <p class="why"><b>Why:</b> the booking is a beginning (insight 03). Feedback only matters if it triggers the next action, so every insight is paired with a follow-up.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy/cs-forms.jpg" width="1200" height="776" loading="lazy" alt="Forms and Follow-ups screen with Post-Safari Feedback, Pre-Arrival Intake and Google Review Request form cards, each with Summarise and Follow-up actions."></div><figcaption>Forms &amp; Follow-ups: build, share and turn responses into action.</figcaption></figure>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <span class="n">Decision 08</span>
+        <h3>Make marketing visible, then plan it</h3>
+        <p>Social performance (reach, engagement, top posts) is pulled into the same workspace per client. A month calendar and composer with AI-assisted captions turn those insights into a schedule.</p>
+        <p class="why"><b>Why:</b> Tendai has "no time or system for marketing." Showing results in the same place as the plan turns guesswork into decisions.</p>
+      </div>
+      <figure>
+        <div class="shot-pair">
+          <div class="shot"><img src="assets/ultrajoy/cs-social.jpg" width="1200" height="776" loading="lazy" alt="Social Analytics with connected TikTok, Instagram and Facebook channels and a reach-over-time line chart."></div>
+          <div class="shot"><img src="assets/ultrajoy/cs-content.jpg" width="1200" height="776" loading="lazy" alt="Content and Scheduling month calendar with scheduled posts."></div>
+        </div>
+        <figcaption>Social Analytics and Content &amp; Scheduling.</figcaption>
+      </figure>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <span class="n">Decision 09</span>
+        <h3>AI woven in, not bolted on</h3>
+        <p>One floating "AI Assist" button appears in the same spot on every page and opens a context-aware drawer: generate forms, summarise responses, write captions, draft travel replies, or ask "which client needs attention most?"</p>
+        <p class="why"><b>Why:</b> reduce busywork so the team spends its time on relationships, not admin. One consistent affordance beats AI buttons scattered across every component.</p>
+      </div>
+      <figure><div class="shot"><img src="assets/ultrajoy/cs-ai.jpg" width="1200" height="776" loading="lazy" alt="AI Assistant drawer open over the dashboard with suggested prompts like 'Give me a morning briefing'."></div><figcaption>AI Assistant: context-aware help on every screen.</figcaption></figure>
+    </div>
+    <p class="note">Client Studio is a working prototype; client names and metrics shown in it are representative demo data.</p>
+
+    <div class="sub-h rv"><h3>Design system</h3><span class="tag">A warm, confident visual language</span></div>
+    <div class="ds rv">
+      <div>
+        <p style="color:var(--ink-2);max-width:56ch">The system leans into the warmth of African tourism: an energetic orange over near-black, a serif display face for personality and a clean sans for clarity. Service colours are reserved for identity (retention green, travel teal) so they always mean the same thing.</p>
+        <div class="swatches">
+          <div class="sw"><div class="c" style="--c:#EA6A1F"></div><b>Orange</b><span>#EA6A1F</span></div>
+          <div class="sw"><div class="c" style="--c:#171513"></div><b>Ink</b><span>#171513</span></div>
+          <div class="sw"><div class="c" style="--c:#F6F3ED"></div><b>Paper</b><span>#F6F3ED</span></div>
+          <div class="sw"><div class="c" style="--c:#2F8F6B"></div><b>Retention</b><span>#2F8F6B</span></div>
+          <div class="sw"><div class="c" style="--c:#2E7D8A"></div><b>Travel</b><span>#2E7D8A</span></div>
+        </div>
+      </div>
+      <div class="type-card">
+        <div class="f1">Fraunces</div><span>Display · headlines &amp; personality</span>
+        <div class="f2">Inter</div><span>Body · UI &amp; long-form clarity</span>
+      </div>
+    </div>
+    <div class="patterns rv">
+      <div class="pattern"><b>Dark sidebar for wayfinding</b><span>Persistent nav with counts, so location and workload are always visible.</span></div>
+      <div class="pattern"><b>Right-hand drawers</b><span>Detail opens beside the list (progressive disclosure) instead of losing context.</span></div>
+      <div class="pattern"><b>Soft-shadow cards</b><span>Cards over edge-lines; colour-coded service accents; one floating AI affordance.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 BUILD ================= -->
+<section class="dark" id="build">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">05 <span class="ph">· Build &amp; test</span></p>
+      <h2>From concept to a working, findable product.</h2>
+      <p class="lead">Rather than stopping at mockups, I built the product myself. A real build surfaces interaction problems that static screens hide, and it can be tested with real users and real data.</p>
+      <div class="stack"><span>Vite</span><span>React</span><span>TypeScript</span><span>Convex</span><span>Firebase</span><span>Vercel</span><span>Node backend</span></div>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><div class="v">Live</div><div class="k">Public site, no login needed to browse</div><div class="s">ultrajoybooking.com</div></div>
+      <div class="stat"><div class="v">&gt;3</div><div class="k">Currencies supported in pricing</div><div class="s">Header selector</div></div>
+      <div class="stat"><div class="v">9</div><div class="k">Connected workspace areas in Client Studio</div><div class="s">Dashboard → AI</div></div>
+      <div class="stat"><div class="v">1</div><div class="k">Portal per provider: listings, bookings, profile, portfolio</div><div class="s">Self-serve</div></div>
+    </div>
+    <div class="build-grid rv">
+      <div class="bcard"><h3>Mobile-first, because the data said so</h3><p>Search Console showed most clicks come from mobile and from Zimbabwe, which confirmed the decision to design the search and cards thumb-first.</p></div>
+      <div class="bcard"><h3>SEO as a design concern</h3><p>Schema.org TravelAgency markup, crawlable experience and provider pages, and descriptive titles. Discovery is part of the experience.</p></div>
+      <div class="bcard"><h3>Real backend for Client Studio</h3><p>Forms collect real responses via a public share link; analytics and AI run on live data, ready for usability testing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 RESULTS ================= -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">06 <span class="ph">· Results</span></p>
+      <h2>Live, indexed and validated, at an early stage.</h2>
+      <p class="lead">These are real numbers from the live product, reported as they are. They prove discovery works and that providers will list; they don't yet prove repeat demand.</p>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="v">1.3</div><div class="k">Avg. Google position of the homepage</div><div class="s">Search Console</div></div>
+      <div class="stat"><div class="v">17</div><div class="k">Clicks from Google search</div><div class="s">Aug 19 – Oct 5, 2026</div></div>
+      <div class="stat"><div class="v">39</div><div class="k">Impressions in search results</div><div class="s">Aug 19 – Oct 5, 2026</div></div>
+      <div class="stat"><div class="v">10 · 1</div><div class="k">Early users · provider live (car owner)</div><div class="s">Received a booking</div></div>
+    </div>
+
+    <div class="results-grid">
+      <div class="chart-card rv" id="clicksChart">
+        <h3>Google search clicks per week</h3>
+        <p class="sub">Weeks 1–8 · Aug 19 – Oct 5, 2026 · Search Console</p>
+        <svg viewBox="0 0 460 230" aria-hidden="true" focusable="false"></svg>
+        <div class="tip" role="status" aria-live="polite"></div>
+        <table class="sr-only">
+          <caption>Google search clicks per week, weeks 1 to 8</caption>
+          <thead><tr><th>Week</th><th>Clicks</th></tr></thead>
+          <tbody><tr><td>1</td><td>9</td></tr><tr><td>2</td><td>2</td></tr><tr><td>3</td><td>5</td></tr><tr><td>4</td><td>1</td></tr><tr><td>5</td><td>0</td></tr><tr><td>6</td><td>0</td></tr><tr><td>7</td><td>0</td></tr><tr><td>8</td><td>0</td></tr></tbody>
+        </table>
+        <p class="note" style="margin-top:6px">Clicks fell to zero by the end of the period, with little outbound marketing running. More on that in the post-mortem.</p>
+      </div>
+      <div class="rv">
+        <div class="tbl-wrap">
+          <table style="min-width:0">
+            <thead><tr><th>Page shown on Google</th><th class="num">Clicks</th><th class="num">Impr.</th><th class="num">Avg. pos.</th></tr></thead>
+            <tbody>
+              <tr><td>Homepage</td><td class="num">14</td><td class="num">28</td><td class="num">1.3</td></tr>
+              <tr><td>Provider page <span class="muted">/provider/1</span></td><td class="num">0</td><td class="num">24</td><td class="num">2.6</td></tr>
+              <tr><td>Experience page <span class="muted">/experience/wild-horizons</span></td><td class="num">0</td><td class="num">19</td><td class="num">18.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Source: Google Search Console, Aug 19 – Oct 5, 2026. Acquisition channels: Google organic search, WhatsApp, Facebook and referrals.</p>
+      </div>
+    </div>
+
+    <div class="signals rv">
+      <div class="sig" style="--c:var(--retention)">
+        <h3><i aria-hidden="true">✓</i>Validated</h3>
+        <ul>
+          <li>A provider listed a vehicle through the self-serve portal <b>and received a car-hire booking</b>.</li>
+          <li>The product is live, public and already receiving organic search traffic.</li>
+          <li>The model creates value on both sides: traveller discovery and provider demand.</li>
+        </ul>
+      </div>
+      <div class="sig" style="--c:var(--orange-deep)">
+        <h3><i aria-hidden="true">?</i>Still to prove</h3>
+        <ul>
+          <li>5+ documented user-feedback conversations.</li>
+          <li>Repeat usage and retention beyond visits and search clicks.</li>
+          <li>A real willingness-to-pay test and booking commission.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 ITERATE ================= -->
+<section class="white" id="iterate">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">07 <span class="ph">· Iterate</span></p>
+      <h2>Post-mortem: why traction is low, and what changed.</h2>
+      <p class="lead">With under 20 users, I ran a structured post-mortem instead of polishing screens. The data pointed to supply, not UI, as the bottleneck.</p>
+    </div>
+
+    <div class="pm rv">
+      <div class="col" style="--c:var(--travel)">
+        <h3>What we learned</h3>
+        <ul>
+          <li>Providers list when they get their own portal: one car owner listed and received a hire.</li>
+          <li>Google already ranks the homepage near the top (avg. 1.3), so discovery is possible.</li>
+          <li>Most search clicks come from mobile and from Zimbabwe.</li>
+        </ul>
+      </div>
+      <div class="col" style="--c:var(--orange-deep)">
+        <h3>Why traction is low</h3>
+        <ul>
+          <li>Early stage: 10 users and 1 live provider, so travellers have little to browse.</li>
+          <li>Little outbound marketing; search clicks fell to 0 over the last 3 weeks.</li>
+          <li>Only 39 impressions in 3 months; people aren't yet searching for the brand.</li>
+        </ul>
+      </div>
+      <div class="col" style="--c:var(--retention)">
+        <h3>Decision: iterate</h3>
+        <ul>
+          <li>Keep the model; focus on supply and outreach.</li>
+          <li>Onboard 5+ providers through direct WhatsApp and in-person visits.</li>
+          <li>Reactivate social pages; agree commission terms with providers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 20px">Shipped iterations</h3>
+    <div class="iter rv">
+      <div class="icard">
+        <span class="n">Change 01</span>
+        <h3>Multi-currency pricing</h3>
+        <p>The site now supports more than three currencies, so travellers from different source markets see prices they understand: a currency selector in the header, and EUR on car listings. It directly serves the UK/Germany and long-haul segments identified in Define.</p>
+      </div>
+      <div class="icard">
+        <span class="n">Change 02</span>
+        <h3>A unique portal for every provider</h3>
+        <p>Anyone who becomes a provider, whether listing a car or working as a tour guide, gets their own portal with bookings, profile editing and portfolio in one place. This is the change that produced the first provider booking.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 8px">Designing for the business, not just the screen</h3>
+    <p class="muted" style="max-width:70ch">The business model shaped UX decisions: no upfront fees for providers (so listing is the easiest "yes"), and a commission only when Ultrajoy creates a confirmed booking.</p>
+    <div class="flowline rv"><span>Traveller pays</span><i aria-hidden="true">→</i><span>Ultrajoy processes booking</span><i aria-hidden="true">→</i><span>Provider fulfils</span><i aria-hidden="true">→</i><span>Ultrajoy earns commission</span></div>
+    <div class="biz rv" style="margin-top:24px">
+      <div class="tier"><span class="n">Standard · Free</span><h3>For new operators</h3><ul><li>Verified profile, listing &amp; photos</li><li>Booking requests &amp; confirmations</li><li>Provider portal; pay per confirmed booking</li></ul></div>
+      <div class="tier"><span class="n">Growth · Commercial</span><h3>For proven operators</h3><ul><li>Preferred placement &amp; featured slots</li><li>Reporting on views &amp; bookings</li><li>Negotiated net rates</li></ul></div>
+      <div class="tier"><span class="n">Partner · Distribution</span><h3>For hotels &amp; agents</h3><ul><li>Trackable referral links &amp; codes</li><li>Guest booking support</li><li>Package / itinerary integration</li></ul></div>
+    </div>
+    <p class="note">Proposed framework; the commission rate (test range 10–20%) is to be finalised after paid tests.</p>
+  </div>
+</section>
+
+<!-- ================= 08 REFLECTION ================= -->
+<section class="dark" id="reflection">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">08 <span class="ph">· Reflection</span></p>
+      <h2>What I learned, and what's next.</h2>
+    </div>
+    <div class="reflect rv">
+      <div class="rcard">
+        <h3>What worked</h3>
+        <ul>
+          <li>Mirroring the business in the IA made both products feel obvious to navigate.</li>
+          <li>Designing the loops (journey, retention, marketplace) first kept every feature earning its place.</li>
+          <li>Building for real surfaced problems mockups would have hidden, and gave me real data to learn from.</li>
+        </ul>
+      </div>
+      <div class="rcard">
+        <h3>What I'd do differently</h3>
+        <ul>
+          <li>Recruit supply <em>before</em> launch. A marketplace with one provider can't convert, however good the UI is.</li>
+          <li>Run documented user interviews earlier and in a consistent format, so findings are comparable.</li>
+          <li>Instrument the booking funnel from day one, not just search traffic.</li>
+        </ul>
+      </div>
+      <div class="rcard">
+        <h3>Next 30 days</h3>
+        <ul>
+          <li>20+ users, 5 active providers, first confirmed bookings.</li>
+          <li>Moderated usability tests with travellers, operators and client-success staff.</li>
+          <li>Accessibility pass (contrast, keyboard, screen reader) and replacing Client Studio's demo data with live integrations.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="north rv"><b>North-star metric</b><span>Confirmed bookings × contribution per booking</span></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="next">
+      <a href="index.html#work"><div class="lab">← Back to</div><div class="ttl">All work</div></a>
+      <a href="smapay_case_study.html" style="text-align:right"><div class="lab">Next case study</div><div class="ttl">SmartPay <span aria-hidden="true">→</span></div></a>
+    </div>
+    <div class="colo"><span>Nkosinamandla Moyo Sangweni</span><span>Ultrajoy · Product &amp; UX case study</span><span>© 2026</span></div>
+  </div>
+</footer>
+
+<a class="nk-home" href="index.html#work" aria-label="Back to Nkosi's portfolio"><span aria-hidden="true">←</span><b>Nkosi.</b>Portfolio</a>
+
+<script>
+  // reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(e){ e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // reading progress + active phase in the top bar
+  (function(){
+    var bar = document.getElementById('progress');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.phase-nav a'));
+    var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.pageYOffset / max) * 100 : 0) + '%';
+      var mark = window.pageYOffset + window.innerHeight * 0.35, active = -1;
+      secs.forEach(function(s, i){ if(s && s.offsetTop <= mark) active = i; });
+      links.forEach(function(a, i){ a.classList.toggle('on', i === active); });
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // weekly clicks chart — single series, so no legend; peak labelled, every bar has a hover/focus tooltip
+  (function(){
+    var card = document.getElementById('clicksChart');
+    if(!card) return;
+    var svg = card.querySelector('svg'), tip = card.querySelector('.tip');
+    var data = [9, 2, 5, 1, 0, 0, 0, 0];
+    var W = 460, H = 230, L = 30, R = 6, T = 14, B = 30;
+    var max = 10, pw = W - L - R, ph = H - T - B, slot = pw / data.length, bw = Math.min(28, slot * 0.5);
+    var NS = 'http://www.w3.org/2000/svg';
+    function el(n, a, p){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+    function y(v){ return T + ph - (v / max) * ph; }
+    [0, 5, 10].forEach(function(v){
+      el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), 'class': v === 0 ? 'axis' : 'grid' });
+      el('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end', 'class': 'tick' }).textContent = v;
+    });
+    var peak = data.indexOf(Math.max.apply(null, data));
+    data.forEach(function(v, i){
+      var cx = L + slot * i + slot / 2, x = cx - bw / 2;
+      var g = el('g', { 'class': 'col' });
+      if(v > 0){
+        var top = y(v), hgt = (T + ph) - top, r = Math.min(4, hgt);
+        // rounded data end, square at the baseline
+        el('path', { 'class': 'bar', d: 'M' + x + ',' + (T + ph) + 'V' + (top + r) + 'Q' + x + ',' + top + ' ' + (x + r) + ',' + top +
+          'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + top + ' ' + (x + bw) + ',' + (top + r) + 'V' + (T + ph) + 'Z' }, g);
+      }
+      if(i === peak) el('text', { x: cx, y: y(v) - 6, 'text-anchor': 'middle', 'class': 'val' }, g).textContent = v;
+      el('text', { x: cx, y: H - 10, 'text-anchor': 'middle', 'class': 'tick' }, g).textContent = 'W' + (i + 1);
+      // hit target: the full column, larger than the mark
+      var hit = el('rect', { 'class': 'hit', x: L + slot * i, y: T, width: slot, height: ph, tabindex: 0,
+        role: 'img', 'aria-label': 'Week ' + (i + 1) + ': ' + v + ' click' + (v === 1 ? '' : 's') }, g);
+      function show(){
+        var box = svg.getBoundingClientRect(), cb = card.getBoundingClientRect(), s = box.width / W;
+        tip.innerHTML = 'Week ' + (i + 1) + ' · <b>' + v + ' click' + (v === 1 ? '' : 's') + '</b>';
+        tip.style.left = (box.left - cb.left + cx * s) + 'px';
+        tip.style.top = (box.top - cb.top + (y(v) - 10) * s) + 'px';
+        tip.style.opacity = 1;
+      }
+      function hide(){ tip.style.opacity = 0; }
+      hit.addEventListener('mouseenter', show); hit.addEventListener('focus', show);
+      hit.addEventListener('mouseleave', hide); hit.addEventListener('blur', hide);
+    });
+    svg.removeAttribute('aria-hidden');
+    svg.setAttribute('role', 'group');
+    svg.setAttribute('aria-label', 'Bar chart of Google search clicks per week; peak of 9 in week 1, falling to 0 from week 5');
+  })();
+</script>
+</body>
+</html>
