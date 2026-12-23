@@ -12,7 +12,7 @@ Zimbabwe. The site leads with problem-solving and is organised into two departme
 | --- | --- |
 | `index.html` | Landing page — hero, Design Thinking approach, both departments, about, experience, credentials, contact |
 | `smapay_case_study.html` | SmartPay — fintech payment gateway (product) |
-| `SocialHub-UX-Case-Study.html` | SocialHub — AI social workspace (UX) |
+| `SocialHub-UX-Case-Study.html` | SocialHub — AI social platform: 5 personas with 3D characters, user stories, Figma prototype evidence, live app (https://social-media-hub-app.vercel.app) |
 | `train4work-case-study.html` | Train4Work Academy — brand identity system |
 | `delight-cheese-case-study.html` | Delight Cheese — brand & packaging |
 | `portfolio_1.html` | Graphic design portfolio — 7 print/brand projects |
@@ -46,6 +46,10 @@ python3 -m http.server 8000
 3. Under **Build and deployment**, set **Source** to `Deploy from a branch`.
 4. Choose branch `main` and folder `/ (root)`, then **Save**.
 5. Your site goes live at `https://<your-username>.github.io/<repo-name>/` in a minute or two.
+
+## Credits
+
+3D persona characters and props in `assets/socialhub/` (`char-*.png`, `prop-*.png`) are from [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), MIT License, © Microsoft Corporation.
 
 ## Tech
 

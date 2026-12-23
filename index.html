@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nkosinamandla Moyo Sangweni — Product Designer</title>
-<meta name="description" content="Product designer based in Zimbabwe. I turn tangled problems — fragmented payments, functional food nobody craved, a six-step publish flow — into products, brands and interfaces people actually use.">
+<title>Nkosinamandla Moyo Sangweni — Senior Product Designer</title>
+<meta name="description" content="Senior product designer in Zimbabwe. I lead products from research and strategy to shipped software, including a live travel marketplace, a fintech gateway and an AI social platform, plus the design systems that scale them.">
 <meta name="theme-color" content="#F3F1EA">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nkosinamandla Moyo Sangweni — Product Designer">
-<meta property="og:description" content="I make complicated things feel obvious. Product, UX and brand work from Zimbabwe — Ultrajoy, SmartPay, SocialHub and more.">
+<meta property="og:title" content="Nkosinamandla Moyo Sangweni — Senior Product Designer">
+<meta property="og:description" content="I make complicated things feel obvious. End-to-end product design from Zimbabwe: Ultrajoy, SocialHub, CBZ, SmartPay and more.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2316171B'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%232740E6' stroke-width='1.8'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23F3F1EA'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,7 +196,10 @@
     background:var(--cobalt-soft);padding:3px 9px;border-radius:20px;margin-top:12px}
 
   /* ---------- work ---------- */
-  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
+  .work-grid > .card{grid-column:span 3}
+  .work-grid > .card.feature{grid-column:1 / -1}
+  @media (min-width:1101px){.work-grid > .card:not(.feature){grid-column:span 2}}
   .card{position:relative;background:var(--paper);border:1px solid var(--line);
     border-radius:6px;padding:30px 30px 26px;display:flex;flex-direction:column;
     transition:transform .28s cubic-bezier(.4,0,.2,1),border-color .28s,box-shadow .28s;
@@ -401,6 +404,7 @@
     .proof-cell{padding:18px 16px}
     .proof-v{font-size:20px;flex-wrap:wrap}
     .work-grid{grid-template-columns:1fr}
+    .work-grid > .card,.work-grid > .card.feature{grid-column:auto}
     .card{padding:26px 22px}
     .step{grid-template-columns:40px 1fr;gap:12px 14px}
     .step:hover{padding-left:8px}
@@ -467,9 +471,9 @@
     <div class="hero-content">
     <div class="eyebrow">
       <svg class="node" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
-      <span>Product Designer</span><span class="sep"></span>
-      <span>Design Thinking</span><span class="sep"></span>
-      <span>Zimbabwe &amp; Southern Africa</span>
+      <span>Senior Product Designer</span><span class="sep"></span>
+      <span>Strategy to shipped product</span><span class="sep"></span>
+      <span>Zimbabwe &amp; remote</span>
     </div>
 
     <h1 class="mast">I make complicated things feel <span class="sol">obvious.</span></h1>
@@ -481,7 +485,7 @@
       <line class="sol" x1="310" y1="7" x2="558" y2="7"/>
     </svg>
 
-    <p class="hero-sub">Six years turning tangled briefs — <b>fragmented payments, a health food nobody craved, a six-step publish flow</b> — into products, brands and interfaces people actually use. I run the full Design Thinking loop: research, a sharp problem statement, then the work that resolves it.</p>
+    <p class="hero-sub">Six years taking products from a blank brief to live software: <b>a two-sided travel marketplace, an AI social platform, a fintech gateway</b>. I own the whole arc: research that finds the real problem, a clear product bet, systems that scale, and the numbers that show it worked.</p>
 
     <div class="hero-cta">
       <a class="btn btn-primary" href="#work">See the work <span class="arw">→</span></a>
@@ -501,14 +505,14 @@
         <div class="proof-cap">Checkout, unified</div>
       </div>
       <div class="proof-cell" role="listitem">
-        <div class="proof-k">Train4Work</div>
-        <div class="proof-v"><span class="to">1 mark</span><span class="to-arw">→</span><span class="from">20+</span></div>
-        <div class="proof-cap">Surfaces, one system</div>
+        <div class="proof-k">Ultrajoy</div>
+        <div class="proof-v"><span class="from">Idea</span><span class="to-arw">→</span><span class="to">Live</span></div>
+        <div class="proof-cap">Founded, designed, shipped</div>
       </div>
       <div class="proof-cell" role="listitem">
-        <div class="proof-k">Delight Cheese</div>
-        <div class="proof-v"><span class="from">108px</span><span class="to-arw">→</span><span class="to">billboard</span></div>
-        <div class="proof-cap">Identity that scales</div>
+        <div class="proof-k">CBZ Holdings</div>
+        <div class="proof-v"><span class="from">24</span><span class="to-arw">→</span><span class="to">10</span></div>
+        <div class="proof-cap">Header items, task-first</div>
       </div>
     </div>
     </div>
@@ -519,7 +523,7 @@
     <div class="sec-head reveal">
       <span class="sec-no">01</span>
       <h2 class="sec-title">How I solve problems</h2>
-      <span class="sec-note">Design Thinking, end&nbsp;to&nbsp;end</span>
+      <span class="sec-note">Strategy to shipped product</span>
     </div>
 
     <p class="lede reveal">Good design is just a <em>well-defined problem</em> with the friction taken out.</p>
@@ -527,33 +531,33 @@
     <div class="steps reveal">
       <div class="step">
         <span class="step-no">01</span>
-        <span class="step-name">Empathize</span>
-        <div class="step-body">Start with the person, not the pixels. Interviews, surveys and shadowing to find where the real friction lives.
-          <span class="tag">SocialHub · interviews + survey</span></div>
+        <span class="step-name">Discover</span>
+        <div class="step-body">Research that changes decisions, not just decks. Interviews, market sizing and competitor teardowns to find where the real friction and the real opportunity are.
+          <span class="tag">Ultrajoy · market + stakeholder research</span></div>
       </div>
       <div class="step">
         <span class="step-no">02</span>
         <span class="step-name">Define</span>
-        <div class="step-body">Name the actual problem in one sentence. If I can't say it plainly, I'm not ready to design a thing.
-          <span class="tag">SmartPay · "many wallets, thin margins"</span></div>
+        <div class="step-body">Frame the bet. One plain problem statement, the people it serves, and the metric that will tell us if we were right.
+          <span class="tag">SocialHub · 5 personas, 20 user stories</span></div>
       </div>
       <div class="step">
         <span class="step-no">03</span>
-        <span class="step-name">Ideate</span>
-        <div class="step-body">Explore wide, then commit hard. Sketches to wireframes to the one idea worth building.
-          <span class="tag">Delight Cheese · mark that survives tiny</span></div>
+        <span class="step-name">Structure</span>
+        <div class="step-body">Architecture before pixels. Card sorts, flows and IA built with users, then prioritisation that keeps scope honest.
+          <span class="tag">CBZ · audit → new IA, 24 → 10</span></div>
       </div>
       <div class="step">
         <span class="step-no">04</span>
         <span class="step-name">Prototype &amp; test</span>
-        <div class="step-body">Put it in front of real people early. Test, watch, iterate, and cut whatever doesn't earn its place.
-          <span class="tag">Figma · Maze · usability rounds</span></div>
+        <div class="step-body">Fully wired prototypes in front of real people early. Every finding becomes a specific fix, and whatever doesn't earn its place gets cut.
+          <span class="tag">SocialHub · 92% task success</span></div>
       </div>
       <div class="step">
         <span class="step-no">05</span>
-        <span class="step-name">Deliver</span>
-        <div class="step-body">Ship a system, not a screen — tokens, components and specs that hold up from a favicon to a full van side.
-          <span class="tag">Train4Work · 1 identity, every surface</span></div>
+        <span class="step-name">Ship &amp; measure</span>
+        <div class="step-body">Ship a system, not a screen: tokens, components and working code. Then measure in production and iterate on what the data says.
+          <span class="tag">Ultrajoy · live, tracked in Search Console</span></div>
       </div>
     </div>
   </section>
@@ -636,6 +640,40 @@
         </div>
       </a>
 
+      <!-- SOCIALHUB — featured live product -->
+      <a class="card feature reveal" href="SocialHub-UX-Case-Study.html">
+        <div class="feat-copy">
+          <div class="card-top">
+            <span class="live"><span class="pulse"></span>Live product</span>
+            <div>
+              <div class="card-no">05 / P—03</div>
+              <div class="card-cat">SaaS · AI Platform</div>
+            </div>
+          </div>
+          <h3 class="card-title">SocialHub</h3>
+          <p class="card-kick">An AI-powered workspace where marketing teams plan, create, schedule and measure in one place, taken from research to a live product.</p>
+          <div class="ps">
+            <div class="ps-row"><span class="ps-tick prob">Problem</span><span class="ps-txt">Great content dying in the workflow: <b>a dozen browser tabs</b>, insight without direction, approval bottlenecks.</span></div>
+            <svg class="resolve card-resolve" viewBox="0 0 460 14" aria-hidden="true" preserveAspectRatio="none"><line class="prob" x1="2" y1="7" x2="200" y2="7"/><circle class="knot-r" cx="228" cy="7" r="7"/><circle class="knot" cx="228" cy="7" r="3"/><line class="sol" x1="256" y1="7" x2="458" y2="7"/></svg>
+            <div class="ps-row"><span class="ps-tick sol">Solved</span><span class="ps-txt">Five personas, a user-built IA and a fully wired Figma prototype, shipped live, with the <b>publish flow cut from six steps to two</b> and 92% task success.</span></div>
+          </div>
+          <div class="feat-skills">
+            <span>5 personas · 20 stories</span><span>Card sort &amp; IA</span><span>Wired prototype</span><span>Usability tested</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-meta">End-to-end Product Design · 2025<br>Figma · FigJam · Maze</span>
+            <span class="card-link">Read case study <span class="arw">→</span></span>
+          </div>
+        </div>
+        <div class="feat-shot" aria-hidden="true">
+          <div class="feat-desk">
+            <div class="chrome"><i></i><i></i><i></i><span>social-media-hub-app.vercel.app</span></div>
+            <img src="assets/socialhub/dashboard-crop.jpg" alt="" width="1500" height="938" loading="lazy">
+          </div>
+          <div class="feat-phone"><img src="assets/socialhub/live-mobile.jpg" alt="" width="390" height="844" loading="lazy"></div>
+        </div>
+      </a>
+
       <!-- SMARTPAY -->
       <a class="card reveal" href="smapay_case_study.html">
         <div class="card-top">
@@ -645,7 +683,7 @@
             <path d="M30 37h14M38 33l6 4-6 4" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div>
-            <div class="card-no">05 / P—03</div>
+            <div class="card-no">06 / P—04</div>
             <div class="card-cat">Fintech · Product</div>
           </div>
         </div>
@@ -658,33 +696,6 @@
         </div>
         <div class="card-foot">
           <span class="card-meta">Brand + Product · 2025<br>Illustrator · Figma</span>
-          <span class="card-link">Read case study <span class="arw">→</span></span>
-        </div>
-      </a>
-
-      <!-- SOCIALHUB -->
-      <a class="card reveal" href="SocialHub-UX-Case-Study.html">
-        <div class="card-top">
-          <svg class="card-mark" viewBox="0 0 56 56" aria-hidden="true">
-            <circle cx="18" cy="20" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/>
-            <circle cx="38" cy="20" r="9" fill="none" stroke="var(--ink)" stroke-width="2"/>
-            <circle cx="28" cy="38" r="9" fill="var(--cobalt)"/>
-            <path d="M22 24l4 8M34 24l-4 8" stroke="var(--ink)" stroke-width="2"/>
-          </svg>
-          <div>
-            <div class="card-no">06 / P—04</div>
-            <div class="card-cat">UX · Web App</div>
-          </div>
-        </div>
-        <h3 class="card-title">SocialHub</h3>
-        <p class="card-kick">An AI-powered workspace for social teams — plan, create, schedule, measure.</p>
-        <div class="ps">
-          <div class="ps-row"><span class="ps-tick prob">Problem</span><span class="ps-txt">Great content dying in the workflow: <b>a dozen browser tabs</b>, insight without direction, approval bottlenecks.</span></div>
-          <svg class="resolve card-resolve" viewBox="0 0 460 14" aria-hidden="true" preserveAspectRatio="none"><line class="prob" x1="2" y1="7" x2="200" y2="7"/><circle class="knot-r" cx="228" cy="7" r="7"/><circle class="knot" cx="228" cy="7" r="3"/><line class="sol" x1="256" y1="7" x2="458" y2="7"/></svg>
-          <div class="ps-row"><span class="ps-tick sol">Solved</span><span class="ps-txt">Research to shippable UI in 8 weeks — the <b>publish flow cut from six steps to two</b>.</span></div>
-        </div>
-        <div class="card-foot">
-          <span class="card-meta">UX Research + UI · 2025<br>Figma · FigJam · Maze</span>
           <span class="card-link">Read case study <span class="arw">→</span></span>
         </div>
       </a>
@@ -791,13 +802,13 @@
 
     <div class="about reveal">
       <div class="about-body">
-        <p>I'm <b>Nkosinamandla Moyo Sangweni</b>, a product designer working across Zimbabwe and Southern Africa. I came into product design through graphic, visual and brand work — years of getting things onto real vans, banners, packaging and screens — and that background shows up in how I design: I care as much about whether it ships and scales as whether it looks good.</p>
+        <p>I'm <b>Nkosinamandla Moyo Sangweni</b>, a senior product designer working across Zimbabwe, Southern Africa and remote teams. I lead products end to end, from the first research conversation to software people use every day. I founded and shipped <b>Ultrajoy</b>, a live booking marketplace, took <b>SocialHub</b> from five personas to a live AI platform, and design fintech products for the Zimbabwean market.</p>
 
-        <p>What ties every project together is <b>problem-solving</b>. Whether the brief is a fintech gateway, a UX platform, or a cheese wrapper, I run the same loop: understand the person, define the real problem in plain language, and then design the thing that takes the friction out. I'm certified in Design Thinking and the UX process — empathize, define, ideate — and I design to <b>W3C accessibility standards</b> so the solution works for everyone, not just the demo.</p>
+        <p>What sets my work apart is <b>ownership of the outcome, not just the interface</b>. I frame the problem and the bet with stakeholders, structure products so users can find their way, build design systems that engineers can ship from, and measure what happens after launch. My roots in brand and print mean I care as much about whether something ships and scales as whether it looks good, and I design to <b>WCAG accessibility standards</b> so it works for everyone, not just the demo.</p>
 
         <p class="pull">"If I can't say the problem in one sentence, I'm not ready to design the solution."</p>
 
-        <p>Today I'm a Product Designer at <b>Uncommon.org</b> and <b>Train4Work Academy</b>, and I teach — running a Product Design Crash Course that walks students through the same research-to-prototype process I use on client work. I'm always happy to talk to teams who have a genuinely knotty problem to untangle.</p>
+        <p>Today I'm a Product Designer at <b>Uncommon.org</b> and <b>Train4Work Academy</b> and a Hub Manager at Uncommon, and I mentor the next generation through a Product Design Crash Course that teaches the same research-to-prototype process I use on client work. I'm looking for teams with genuinely hard product problems, where design is expected to lead.</p>
       </div>
 
       <aside class="idcard">
@@ -806,12 +817,12 @@
           At a glance
         </div>
         <h3>Nkosinamandla<br>Moyo Sangweni</h3>
-        <div class="role">Product Designer &amp; Instructor</div>
+        <div class="role">Senior Product Designer &amp; Mentor</div>
         <div class="idcard-row"><span class="k">Based</span><span class="v">Victoria Falls, ZW</span></div>
-        <div class="idcard-row"><span class="k">Focus</span><span class="v">Product · UX · Brand</span></div>
-        <div class="idcard-row"><span class="k">Method</span><span class="v">Design Thinking</span></div>
+        <div class="idcard-row"><span class="k">Focus</span><span class="v">Product strategy · UX · Systems</span></div>
+        <div class="idcard-row"><span class="k">Shipped</span><span class="v">Ultrajoy · SocialHub</span></div>
         <div class="idcard-row"><span class="k">Tools</span><span class="v">Figma · Adobe CC</span></div>
-        <div class="idcard-row"><span class="k">Also</span><span class="v">Teaches product design</span></div>
+        <div class="idcard-row"><span class="k">Also</span><span class="v">Mentors designers</span></div>
         <div class="idcard-row"><span class="k">Status</span><span class="v">Open to work</span></div>
       </aside>
     </div>
@@ -878,16 +889,18 @@
       <div>
         <div class="cred-lab">Core skills</div>
         <div class="chips">
-          <span class="chip">Product Design</span>
-          <span class="chip">UX Research</span>
-          <span class="chip">UI / UX Patterns</span>
-          <span class="chip">Design Thinking</span>
-          <span class="chip">W3C Accessibility</span>
-          <span class="chip">Brand Identity</span>
-          <span class="chip">Prototyping</span>
+          <span class="chip">Product Strategy</span>
+          <span class="chip">End-to-end Product Design</span>
+          <span class="chip">UX Research &amp; Synthesis</span>
+          <span class="chip">Information Architecture</span>
           <span class="chip">Design Systems</span>
-          <span class="chip">Wireframing</span>
-          <span class="chip">Visual Design</span>
+          <span class="chip">Interactive Prototyping</span>
+          <span class="chip">Usability Testing</span>
+          <span class="chip">WCAG Accessibility</span>
+          <span class="chip">Metrics &amp; Iteration</span>
+          <span class="chip">Stakeholder Facilitation</span>
+          <span class="chip">Mentoring</span>
+          <span class="chip">Brand Identity</span>
         </div>
         <div class="cred-lab" style="margin-top:38px">Toolkit</div>
         <div class="chips">
@@ -911,8 +924,8 @@
       <circle class="knot" cx="170" cy="7" r="3.4"/>
       <line class="sol" x1="200" y1="7" x2="338" y2="7"/>
     </svg>
-    <h2 class="foot-h">Got a knotty<br>problem? <span class="sol">Let's talk.</span></h2>
-    <p class="foot-sub">Available for product design, UX and brand work across Zimbabwe, South Africa and remote.</p>
+    <h2 class="foot-h">Got a hard<br>product problem? <span class="sol">Let's talk.</span></h2>
+    <p class="foot-sub">Open to senior product design roles and end-to-end product work, across Zimbabwe, South Africa and remote.</p>
     <div class="foot-links">
       <a class="mail" href="mailto:nkosinamadla.moyo@uncommon.org">Email <span aria-hidden="true">→</span></a>
       <a href="tel:+263785626016">+263 78 562 6016</a>
@@ -922,7 +935,7 @@
     <div class="wrap">
       <div class="colophon">
         <span>Nkosinamandla Moyo Sangweni</span>
-        <span>Product Designer — Zimbabwe</span>
+        <span>Senior Product Designer — Zimbabwe</span>
         <span>© 2026</span>
       </div>
     </div>
