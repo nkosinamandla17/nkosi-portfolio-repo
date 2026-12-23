@@ -18,7 +18,8 @@ Zimbabwe. The site leads with problem-solving and is organised into two departme
 | `portfolio_1.html` | Graphic design portfolio — 7 print/brand projects |
 | `ultrajoy-case-study.html` | Ultrajoy — full UX process for a live Victoria Falls booking marketplace (featured) |
 | `cbz-case-study.html` | CBZ Holdings: UX case study for an unsolicited concept redesign of cbz.co.zw (live build: https://cbz-blush.vercel.app) |
-| `assets/` | Screenshots used by the featured cards and the Ultrajoy and CBZ case studies |
+| `posb-case-study.html` | POSB: UX case study for an unsolicited plain-language, accessibility-led concept redesign of posb.co.zw (live build: https://posb-redesign.vercel.app) |
+| `assets/` | Screenshots used by the featured cards and the Ultrajoy, CBZ, POSB and SocialHub case studies |
 
 Every project on the landing page links out to these files, so keep them together.
 
