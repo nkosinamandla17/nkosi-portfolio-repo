@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ikanós Pinnâh — Product Case Study · Nkosinamandla Moyo Sangweni</title>
+<meta name="description" content="How I audited my own AR prototype and redesigned it into a rental and property management product for Zimbabwe: 3D tours, a manager app, a house planner and an honest directory.">
+<meta name="theme-color" content="#121212">
+<meta property="og:title" content="Ikanós Pinnâh — Product Case Study">
+<meta property="og:description" content="From an 'AR & AI' demo to a rental product people can trust: 3D tours with real-size furniture, a manager app built around what needs you today.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23121212'/%3E%3Ctext x='12' y='16' font-family='Arial' font-size='10' font-weight='700' text-anchor='middle' fill='%23fff'%3EKP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#121212;          /* product ink: fills with white text (18.7:1) */
+    --red-text:#4F5E64;     /* steel accent for small text on paper (6.2:1) */
+    --red-on-dark:#A9BCC2;  /* steel on ink (9.5:1) */
+    --red-soft:#E6EBED;
+    --ink:#121212;
+    --ink-2:#3D3D3D;
+    --ink-3:#5C5C5C;
+    --paper:#F5F5F5;
+    --paper-2:#EBEBEB;
+    --white:#FFFFFF;
+    --line:rgba(18,18,18,.12);
+    --line-2:rgba(18,18,18,.06);
+    --on-dark:#F2F2F2;
+    --on-dark-2:#ABABAB;
+    --display:'Radio Canada',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding-left:max(28px,env(safe-area-inset-left));padding-right:max(28px,env(safe-area-inset-right))}
+  :focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:3px}
+
+  /* ---------- type ---------- */
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-text);
+    display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 18px}
+  .kicker .ph{color:var(--ink-3)}
+  .dark .kicker{color:var(--red-on-dark)}
+  .dark .kicker .ph{color:var(--on-dark-2)}
+  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;margin:0}
+  h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;max-width:22ch}
+  h3{font-size:21px;line-height:1.2}
+  .lead{font-size:clamp(18px,2.1vw,20px);color:var(--ink-2);max-width:62ch;margin:20px 0 0}
+  .dark .lead{color:var(--on-dark-2)}
+  p{margin:0 0 16px}
+  .note{font-size:13.5px;color:var(--ink-3);margin-top:18px;max-width:80ch}
+  .dark .note{color:var(--on-dark-2)}
+
+  /* ---------- sections ---------- */
+  section{padding:104px 0;scroll-margin-top:60px}
+  .white{background:var(--white)}
+  .dark{background:var(--ink);color:var(--on-dark)}
+  .sec-intro{margin-bottom:52px}
+
+  /* ---------- top bar ---------- */
+  .top{position:sticky;top:0;z-index:50;background:rgba(18,18,18,.93);backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);color:var(--on-dark);border-bottom:1px solid rgba(242,242,242,.1)}
+  .top-in{display:flex;align-items:center;gap:22px;height:56px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:16px;text-decoration:none}
+  .logo i{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;
+    font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:-.02em}
+  .phase-nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .phase-nav::-webkit-scrollbar{display:none}
+  .phase-nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+    color:var(--on-dark-2);padding:7px 11px;border-radius:20px;white-space:nowrap;transition:color .2s,background .2s}
+  .phase-nav a:hover{color:var(--on-dark)}
+  .phase-nav a.on{color:#fff;background:var(--red)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:var(--on-dark);padding:88px 0 0;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,rgba(169,188,194,.28),rgba(255,255,255,.06) 55%,transparent 72%);right:-200px;top:-260px}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.035em;max-width:14ch;margin-top:6px}
+  .hero h1 em{font-style:normal;color:var(--red-on-dark)}
+  .hero .lead{color:var(--on-dark-2);max-width:58ch}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);margin:52px 0 0;border-top:1px solid rgba(242,242,242,.14)}
+  .facts div{padding:20px 20px 20px 0}
+  .facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-dark);margin-bottom:8px}
+  .facts dd{margin:0;font-size:15px;color:var(--on-dark)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:40px;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+    border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{transform:translateY(-2px);background:#333}
+  .btn-line{border-color:rgba(242,242,242,.3);color:var(--on-dark)}
+  .btn-line:hover{border-color:var(--red-on-dark)}
+  .hero-stage{position:relative;margin-top:64px;padding:0 6% 0 0}
+  .browser{background:#fff;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -10px 60px -20px rgba(0,0,0,.6)}
+  .browser .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#E4E0D8}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:#CFC9BE}
+  .browser .bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:#fff;padding:3px 12px;border-radius:20px}
+  .phone{position:absolute;right:0;bottom:-40px;width:22%;min-width:120px;border:6px solid #0b0b0b;border-radius:26px;
+    overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:#0b0b0b}
+
+  /* ---------- overview ---------- */
+  .tldr{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .tldr-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .tldr-list li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tldr-list > li > b{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-text);font-weight:500;padding-top:3px}
+  .disclaim{margin-top:40px;display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14.5px;color:var(--ink-2)}
+  .disclaim b{color:var(--ink)}
+  .disclaim i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+
+  /* ---------- before / after slider ---------- */
+  .compare-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:64px 0 16px}
+  .compare-head h3{font-size:22px}
+  .compare-head span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .compare{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1440/900;background:#fff;
+    box-shadow:0 30px 60px -38px rgba(18,18,18,.55);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  .compare .after{clip-path:inset(0 0 0 var(--pos,50%))}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);transform:translateX(-1px);pointer-events:none}
+  .compare .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+    background:var(--red);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--sans);letter-spacing:2px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+  .compare .lbl{position:absolute;top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 10px;border-radius:20px;pointer-events:none}
+  .compare .lbl.b{left:14px;background:rgba(18,18,18,.82);color:#fff}
+  .compare .lbl.a{right:14px;background:var(--red);color:#fff}
+  .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  .compare:focus-within{outline:2.5px solid var(--red);outline-offset:3px}
+
+  /* ---------- process rail ---------- */
+  .rail{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px}
+  .rail a{display:block;text-decoration:none;border:1px solid rgba(242,242,242,.16);border-radius:12px;padding:18px 16px;transition:border-color .2s,transform .2s}
+  .rail a:hover{border-color:var(--red-on-dark);transform:translateY(-3px)}
+  .rail .n{font-family:var(--mono);font-size:11px;color:var(--red-on-dark)}
+  .rail .t{font-family:var(--display);font-size:19px;font-weight:600;margin:6px 0 4px;color:var(--on-dark)}
+  .rail .d{font-size:13px;color:var(--on-dark-2);line-height:1.45}
+
+  /* ---------- methods & stats ---------- */
+  .methods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .method{border-top:2px solid var(--ink);padding-top:16px}
+  .method .n{font-family:var(--mono);font-size:11px;color:var(--red-text)}
+  .method h3{font-size:18px;margin:6px 0 8px}
+  .method p{font-size:14.5px;color:var(--ink-2);margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .stat .v{font-family:var(--display);font-weight:600;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.03em;color:var(--red-text)}
+  .stat .k{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+
+  /* ---------- annotated screenshots ---------- */
+  .annot{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start;padding:52px 0;border-top:1px solid var(--line)}
+  .annot:first-of-type{border-top:none;padding-top:0}
+  .pins{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -38px rgba(18,18,18,.55)}
+  .pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--red);color:#fff;
+    font:600 13px/28px var(--mono);text-align:center;box-shadow:0 0 0 3px #fff,0 6px 14px -4px rgba(0,0,0,.5)}
+  .pin::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--red);opacity:.5;animation:ping 2.4s infinite}
+  @keyframes ping{0%{transform:scale(.7);opacity:.6}80%,100%{transform:scale(1.5);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pin::after{animation:none;opacity:0}}
+  .annot h3{font-size:22px;margin-bottom:6px}
+  .annot .where{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+  .flist{list-style:none;margin:0;padding:0;counter-reset:f}
+  .flist li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+  .flist li:last-child{border-bottom:none}
+  .flist .num{width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:600 12px/24px var(--mono);text-align:center;margin-top:1px}
+  .flist b{color:var(--ink);font-weight:600}
+
+  /* ---------- table ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--white);margin-top:28px}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+  th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  thead th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-3);background:var(--paper)}
+  tbody tr:last-child td{border-bottom:none}
+  td b{font-weight:600}
+  .sev{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .sev::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+  .sev.h{--c:#B8001F}.sev.m{--c:#C98A12}.sev.l{--c:#8D8A84}
+
+  /* ---------- define ---------- */
+  .audiences{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .aud{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+  .aud .ic{width:40px;height:40px;border-radius:12px;background:var(--red-soft);color:var(--red-text);display:grid;place-items:center;margin-bottom:14px}
+  .aud .ic svg{width:20px;height:20px}
+  .aud h3{font-size:19px;margin-bottom:8px}
+  .aud p{font-size:14.5px;color:var(--ink-2);margin:0 0 14px}
+  .aud .job{margin-top:auto;font-size:14px;background:var(--white);border-radius:10px;padding:12px 14px;border:1px solid var(--line-2)}
+  .aud .job small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+  .insights{border-top:1px solid var(--line);margin-top:64px}
+  .ins{display:grid;grid-template-columns:80px 1fr 1fr;gap:26px;padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+  .ins .n{font-family:var(--display);font-size:42px;line-height:1;color:var(--red);font-weight:600}
+  .ins h3{font-size:21px}
+  .ins p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .hmw{margin-top:44px;background:var(--ink);color:var(--on-dark);border-radius:20px;padding:36px 38px;position:relative;overflow:hidden}
+  .hmw::after{content:"";position:absolute;right:-90px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(169,188,194,.3),transparent 70%)}
+  .hmw .kicker{color:var(--red-on-dark)}
+  .hmw .ps{font-family:var(--display);font-size:clamp(22px,2.8vw,30px);line-height:1.28;margin:0;max-width:40ch;position:relative}
+  .hmw .hm{margin:22px 0 0;padding-top:22px;border-top:1px solid rgba(242,242,242,.14);font-size:16.5px;color:var(--on-dark-2);max-width:66ch;position:relative}
+  .hmw .hm b{color:var(--on-dark)}
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+  .pr{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--white)}
+  .pr .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text)}
+  .pr h3{font-size:18px;margin:8px 0 6px}
+  .pr p{font-size:14px;color:var(--ink-2);margin:0}
+
+  /* ---------- restructure ---------- */
+  .navcmp{display:grid;gap:22px}
+  .navrow{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+  .navrow .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .navrow .tag b{display:block;font-family:var(--display);font-size:46px;letter-spacing:-.03em;line-height:1;color:var(--ink);font-weight:600;margin-top:6px}
+  .navrow.after .tag b{color:var(--red-text)}
+  .navrow .shot{border-radius:10px}
+  .ia{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:64px}
+  .ia-box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .ia-box h3{font-size:20px;margin-bottom:4px}
+  .ia-box > p{font-size:14.5px;color:var(--ink-2);margin:0 0 18px}
+  .tree{list-style:none;margin:0;padding:0;font-size:14.5px}
+  .tree > li{padding:9px 0 9px 18px;border-left:2px solid var(--line);position:relative}
+  .tree > li::before{content:"";position:absolute;left:-2px;top:20px;width:12px;height:2px;background:var(--line)}
+  .tree li b{font-weight:600}
+  .tree li span{color:var(--ink-3);font-size:13px;display:block}
+  .tree .hl{border-left-color:var(--red)}
+  .tree .hl::before{background:var(--red)}
+  .tree .x b{text-decoration:line-through;text-decoration-color:var(--red);color:var(--ink-3)}
+  .ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:22px;counter-reset:l}
+  .ladder div{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 14px;font-size:14px;color:var(--ink-2);position:relative}
+  .ladder div b{display:block;font-family:var(--display);font-size:16px;color:var(--ink);margin-bottom:4px}
+  .ladder div::before{counter-increment:l;content:counter(l,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--red-text);display:block;margin-bottom:6px}
+  .ladder div.first{background:var(--ink);color:var(--on-dark-2);border-color:var(--ink)}
+  .ladder div.first b{color:#fff}
+  .ladder div.first::before{color:var(--red-on-dark)}
+  .sub-h{display:flex;align-items:baseline;gap:16px;margin:72px 0 28px;padding-top:22px;border-top:2px solid var(--ink)}
+  .sub-h h3{font-size:clamp(23px,3vw,30px)}
+  .sub-h .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-left:auto}
+
+  /* ---------- design decisions ---------- */
+  .decision{display:grid;grid-template-columns:1fr 1.45fr;gap:52px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+  .decision:first-of-type{border-top:none;padding-top:0}
+  .decision.flip{grid-template-columns:1.45fr 1fr}
+  .decision.flip .d-txt{order:2}
+  .d-txt .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-text)}
+  .d-txt h3{font-size:clamp(24px,2.8vw,30px);margin:8px 0 14px;line-height:1.15}
+  .d-txt p{color:var(--ink-2);font-size:16px}
+  .d-txt .why{font-size:14.5px;border-left:3px solid var(--red);padding:2px 0 2px 14px;color:var(--ink-2);margin-top:18px}
+  .d-txt .why b{color:var(--ink)}
+  .shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -38px rgba(18,18,18,.55);background:#fff;position:relative}
+  .shot .tg{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:20px;background:rgba(18,18,18,.82);color:#fff}
+  .shot .tg.a{background:var(--red)}
+  figure{margin:0}
+  figcaption{font-size:13px;color:var(--ink-3);margin-top:12px}
+  .stack-ba{display:grid;gap:14px}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mobile-row{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+  .mobile-row .phone2{width:240px;border:7px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(18,18,18,.6)}
+
+  /* ---------- design system ---------- */
+  .ds{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .sw .c{aspect-ratio:1/1;border-radius:14px;border:1px solid var(--line);background:var(--c)}
+  .sw b{display:block;font-size:13.5px;margin-top:8px}
+  .sw span{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .type-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .type-card .f1{font-family:var(--display);font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em}
+  .type-card .f2{font-family:var(--sans);font-size:24px;font-weight:500;margin-top:22px}
+  .type-card span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:6px}
+  .patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .pattern{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--paper)}
+  .pattern b{display:block;font-size:15px;margin-bottom:4px}
+  .pattern span{font-size:14px;color:var(--ink-2)}
+  .demo-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:40px;padding:6px 6px 6px 18px;font:600 14px/1 var(--display);margin-bottom:12px}
+  .demo-btn i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:14px}
+  .spacing{display:flex;align-items:flex-end;gap:6px;margin-bottom:12px;height:42px}
+  .spacing i{display:block;background:var(--red);border-radius:2px;width:10px}
+
+  /* ---------- build ---------- */
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .stack span{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;border:1px solid rgba(242,242,242,.2);border-radius:30px;padding:9px 16px;color:var(--on-dark)}
+  .build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .bcard{background:#1D1D1D;border:1px solid rgba(242,242,242,.1);border-radius:14px;padding:24px}
+  .bcard h3{font-size:19px;color:var(--on-dark);margin-bottom:8px}
+  .bcard p{font-size:14.5px;color:var(--on-dark-2);margin:0}
+
+  /* ---------- validate ---------- */
+  .signals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .sig{border-radius:14px;padding:24px;border:1px solid var(--line);background:var(--white)}
+  .sig h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .sig h3 i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:var(--c)}
+  .sig ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:15px}
+  .sig li{margin-bottom:7px}
+
+  /* ---------- reflection ---------- */
+  .reflect{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rcard{background:#1D1D1D;border:1px solid rgba(242,242,242,.1);border-radius:14px;padding:26px}
+  .rcard h3{font-size:20px;color:var(--on-dark);margin-bottom:12px}
+  .rcard ul{margin:0;padding-left:18px;color:var(--on-dark-2);font-size:15px}
+  .rcard li{margin-bottom:8px}
+  .north{margin-top:28px;border:1px solid rgba(169,188,194,.45);border-radius:14px;padding:22px 26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .north b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-on-dark)}
+  .north span{font-family:var(--display);font-size:clamp(19px,2.4vw,24px);color:var(--on-dark)}
+
+  /* ---------- footer ---------- */
+  .foot{padding:72px 0 110px;background:var(--paper)}
+  .next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:26px}
+  .next a{text-decoration:none}
+  .next .lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .next .ttl{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);font-weight:600;display:flex;align-items:center;gap:14px}
+  .next a:hover .ttl{color:var(--red-text)}
+  .colo{margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* ---------- back to portfolio (shared across case studies) ---------- */
+  .nk-home{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:9999;
+    display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 13px;min-height:44px;
+    font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    color:#F3F1EA;background:rgba(22,23,27,.82);border:1px solid rgba(243,241,234,.18);border-radius:40px;
+    text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 12px 28px -14px rgba(0,0,0,.6);transition:background .2s,transform .2s}
+  .nk-home:hover{background:#2740E6;transform:translateX(-2px)}
+  .nk-home b{font-weight:600;color:#fff}
+  @media print{.nk-home,.top{display:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .rail,.ladder{grid-template-columns:repeat(3,1fr)}
+    .stats,.methods,.audiences,.principles{grid-template-columns:repeat(2,1fr)}
+    .build-grid,.reflect{grid-template-columns:1fr}
+    .tldr,.ds,.ia,.annot{grid-template-columns:1fr;gap:32px}
+    .decision,.decision.flip{grid-template-columns:1fr;gap:26px}
+    .decision.flip .d-txt{order:0}
+    .ins{grid-template-columns:60px 1fr}
+    .ins p{grid-column:2}
+  }
+  @media (max-width:700px){
+    body{font-size:16px}
+    .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+    section{padding:72px 0}
+    .hero{padding-top:56px}
+    .facts{grid-template-columns:1fr 1fr}
+    .signals{grid-template-columns:1fr}
+    .rail,.ladder{grid-template-columns:repeat(2,1fr)}
+    .tldr-list li{grid-template-columns:1fr;gap:4px}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+    .patterns{grid-template-columns:1fr}
+    .navrow{grid-template-columns:1fr;gap:10px}
+    .navrow .tag b{display:inline;font-size:30px;margin-left:8px}
+    .mobile-row{grid-template-columns:1fr;justify-items:center}
+    .hmw{padding:28px 22px}
+    .logo span{display:none}
+    .sub-h{flex-wrap:wrap}
+    .sub-h .tag{margin-left:0}
+    .phone{bottom:-24px}
+    .pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px;line-height:22px}
+  }
+  @media (max-width:420px){
+    .methods,.audiences,.principles{grid-template-columns:1fr}
+    .stats{gap:10px}
+    .stat{padding:16px}
+    .grid4{grid-template-columns:1fr}
+  }
+
+  /* dark surfaces: invert the ink fills */
+  .logo i{background:#fff;color:var(--ink);border-radius:8px}
+  .phase-nav a.on{background:#fff;color:var(--ink)}
+  .progress{background:#fff}
+  .hero .btn-red{background:#fff;color:var(--ink)}
+  .hero .btn-red:hover{background:#DADADA}
+  .dark :focus-visible,.top :focus-visible,.hero :focus-visible{outline-color:#fff}
+  .hero h1 em{color:var(--red-on-dark)}
+  .compare .handle::after{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 8px 20px -6px rgba(0,0,0,.5)}
+  .quote{font-family:var(--display);font-size:clamp(20px,2.4vw,26px);line-height:1.3;border-left:3px solid var(--ink);padding:4px 0 4px 20px;margin:28px 0 0;max-width:46ch}
+  .quote small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:10px}
+  .honest{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .hon{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .hon q{display:block;font-family:var(--display);font-size:17px;line-height:1.35;color:var(--ink);quotes:"\201C" "\201D";margin-bottom:10px}
+  .hon span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-text);margin-bottom:8px}
+  .hon p{font-size:14px;color:var(--ink-2);margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{font:600 12.5px/1 var(--sans);padding:6px 10px;border-radius:20px}
+  .phones4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .phones4 .phone2{width:auto;border:7px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(18,18,18,.6);background:var(--ink)}
+  .phones4 figcaption{text-align:center}
+  .grid3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3 .wide{grid-column:1/-1}
+  @media (max-width:980px){.honest{grid-template-columns:1fr 1fr}.phones4{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:700px){.honest{grid-template-columns:1fr}.phones4{gap:12px}.phones4 .phone2{border-width:5px;border-radius:22px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top"><i aria-hidden="true">KP</i><span>Ikanós Pinnâh</span></a>
+    <nav class="phase-nav" aria-label="Case study sections">
+      <a href="#audit">Audit</a>
+      <a href="#define">Reposition</a>
+      <a href="#structure">Structure</a>
+      <a href="#design">Design</a>
+      <a href="#trust">Trust</a>
+      <a href="#build">Build</a>
+      <a href="#validate">Validate</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Product case study <span class="ph">· 2026 · Live demo</span></p>
+    <h1>Walk through a home <em>before</em> you rent it.</h1>
+    <p class="lead">Ikanós Pinnâh lets renters in Zimbabwe tour homes in 3D, test their furniture at real size and apply online. Property managers get leases, applications, repairs, rent and messages in one place. My first version was a flashy "AR &amp; AI" demo that didn't hold up. This is how I audited it, repositioned it around real jobs, and redesigned and rebuilt it as a product people could trust.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Founder · Product design · 3D · Front-end</dd></div>
+      <div><dt>Type</dt><dd>Self-initiated product · v1 → v2 redesign</dd></div>
+      <div><dt>Scope</dt><dd>Renter site, 3D tours, manager app, planner, directory</dd></div>
+      <div><dt>Build</dt><dd>React · TypeScript · Three.js · WebXR · Vercel</dd></div>
+    </dl>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="https://ikainos-pinnar.vercel.app/" target="_blank" rel="noopener">View live product <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="https://ikainos-pinnar.vercel.app/overview" target="_blank" rel="noopener">Open the manager demo <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-line" href="#process">Jump to the process <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-stage">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span>ikainos-pinnar.vercel.app/tour/u4</span></div>
+        <img src="assets/ikanos/tour.jpg" width="1440" height="900" alt="3D tour of Msasa 202: room tabs for the living area, two bedrooms and two bathrooms, a furnished 3D room, and a panel of furniture pieces each labelled with its real width.">
+      </div>
+      <div class="phone"><img src="assets/ikanos/mobile-tour.jpg" width="390" height="844" alt="The same tour on a phone, with Share tour and Apply for this unit buttons fixed at the bottom."></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="white" id="overview">
+  <div class="wrap">
+    <div class="tldr">
+      <div class="rv">
+        <p class="kicker">00 <span class="ph">· Overview</span></p>
+        <h2>Version one looked impressive. It just wasn't true.</h2>
+        <p class="lead">v1 promised to "Build Your Dream With AR &amp; AI". It was set in Beverly Hills and Manhattan, showed contractors with invented star ratings, and called a single multiplication "machine learning". v2 starts from what people in Zimbabwe actually need to do: find a home to rent, check it fits their life, and run it once they live there.</p>
+      </div>
+      <ul class="tldr-list rv">
+        <li><b>Problem</b><span>A technology showcase with no clear user: four features on one scroll, US places and prices, made-up social proof and 11 dead ends.</span></li>
+        <li><b>Audience</b><span>Renters, small property managers and landlords, tenants once they move in, and people planning to build.</span></li>
+        <li><b>Approach</b><span>Audit my own v1 → reposition around jobs → two-sided information architecture → design and 3D → rebuild with real WebXR → honesty pass on every claim.</span></li>
+        <li><b>Outcome</b><span>3D tours with <b>29 real-size furniture pieces</b>, a manager app built around a "Needs you" list, and a directory of <b>25 real Zimbabwean companies</b>, each with its reason for being listed.</span></li>
+      </ul>
+    </div>
+
+    <div class="compare-head rv">
+      <h3>v1 and v2, side by side</h3>
+      <span>Drag or use arrow keys</span>
+    </div>
+    <div class="compare rv" id="compare">
+      <img src="assets/ikanos/v1-home.jpg" width="1440" height="900" alt="Version one: a dark page headed 'Build Your Dream With AR & AI', orange Launch AR/VR and Watch Demo buttons, four equal icon shortcuts, and a stock render of a house on a phone.">
+      <img class="after" src="assets/ikanos/home.jpg" width="1440" height="900" alt="Version two: 'Walk through your next home', one See homes button, and a calm black-and-white photo of an apartment building.">
+      <div class="handle" aria-hidden="true"></div>
+      <span class="lbl b">v1 · June 2026</span>
+      <span class="lbl a">v2 · live</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Reveal more of version one or version two">
+    </div>
+
+    <div class="disclaim rv"><i aria-hidden="true">i</i><span><b>A live demo with sample data.</b> The homes, tenants, payments and messages in Ikanós Pinnâh are made up and saved only in the visitor's browser, and the site says so in its footer. The builders, suppliers and estate agents in the directory are real companies, listed from public information. v1 screenshots come from my own June 2026 build.</span></div>
+  </div>
+</section>
+
+<!-- ================= PROCESS RAIL ================= -->
+<section class="dark" id="process" style="padding:80px 0">
+  <div class="wrap">
+    <p class="kicker">The process <span class="ph">· Audit, reposition, rebuild</span></p>
+    <h2 style="max-width:26ch">The hardest design decision was admitting the first version didn't work.</h2>
+    <p class="lead" style="margin-bottom:40px">I treated v1 like a client's product: audited it without mercy, kept what was genuinely useful (3D, cost estimates, a directory), and threw away the rest. Every feature in v2 had to answer one question: which job does this help someone do?</p>
+    <div class="rail">
+      <a href="#audit"><div class="n">01</div><div class="t">Audit</div><div class="d">Heuristics, claim check, local fit</div></a>
+      <a href="#define"><div class="n">02</div><div class="t">Reposition</div><div class="d">Audiences, jobs, principles</div></a>
+      <a href="#structure"><div class="n">03</div><div class="t">Structure</div><div class="d">Two-sided IA, renter journey</div></a>
+      <a href="#design"><div class="n">04</div><div class="t">Design</div><div class="d">Tours, manager app, planner</div></a>
+      <a href="#trust"><div class="n">05</div><div class="t">Trust</div><div class="d">Honest copy, humans decide</div></a>
+      <a href="#build"><div class="n">06</div><div class="t">Build &amp; test</div><div class="d">Three.js, WebXR, test plan</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 AUDIT ================= -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">01 <span class="ph">· Audit</span></p>
+      <h2>Auditing my own work, as if a client had paid for it.</h2>
+      <p class="lead">I walked v1 as a renter, a landlord and someone planning to build, then checked every claim on the page against what the code actually did.</p>
+    </div>
+
+    <div class="methods rv">
+      <div class="method"><div class="n">M1</div><h3>Heuristic review</h3><p>Nielsen's 10 heuristics, each issue rated by how badly it blocks a task.</p></div>
+      <div class="method"><div class="n">M2</div><h3>Claim check</h3><p>Every promise on screen ("AI-powered", "trusted", "AR") compared with the code behind it.</p></div>
+      <div class="method"><div class="n">M3</div><h3>Local fit</h3><p>Places, currency, units and companies, checked against the Zimbabwean market it was for.</p></div>
+      <div class="method"><div class="n">M4</div><h3>Task walkthroughs</h3><p>Find a home to rent, log a repair, estimate a build, find a builder.</p></div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="v">0</div><div class="k">Zimbabwean places in v1. Projects and contractors were in Beverly Hills, Manhattan, Austin and Los Angeles</div></div>
+      <div class="stat"><div class="v">11</div><div class="k">dead ends: 8 links to "#" and 3 "coming soon" messages (sign in, demo video, app)</div></div>
+      <div class="stat"><div class="v">1</div><div class="k">multiplication behind the "AI-powered" cost calculator: square feet × a fixed rate</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">ways to rent a home, even though renting is the most common property need</div></div>
+    </div>
+
+    <div class="sub-h rv"><h3>What I found, screen by screen</h3><span class="tag">v1 · June 2026</span></div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/ikanos/v1-home.jpg" width="1440" height="900" alt="v1 hero with numbered markers on the headline, the Launch AR/VR button, the Sign In button, the four icon shortcuts and the stock render.">
+        <span class="pin" style="left:20%;top:36%">1</span>
+        <span class="pin" style="left:9%;top:59%">2</span>
+        <span class="pin" style="left:86.5%;top:4%">3</span>
+        <span class="pin" style="left:31%;top:72%">4</span>
+        <span class="pin" style="left:91%;top:34%">5</span>
+      </figure>
+      <div>
+        <h3>Homepage</h3>
+        <div class="where">First screen · desktop</div>
+        <ol class="flist">
+          <li><span class="num">1</span><span><b>Buzzwords instead of a promise.</b> "Build Your Dream With AR &amp; AI" says what the product uses, not who it's for or what it helps them do.</span></li>
+          <li><span class="num">2</span><span><b>The main button needs hardware most people don't have:</b> an ARCore Android phone or a VR headset.</span></li>
+          <li><span class="num">3</span><span><b>"Sign In" only showed "coming soon".</b> So did Watch Demo's video and the app download links.</span></li>
+          <li><span class="num">4</span><span><b>Four equal shortcuts</b> (Properties, AR Builder, Calculator, Directory) with no hint of which one matters.</span></li>
+          <li><span class="num">5</span><span><b>A generic stock render</b> with an "AR Powered" badge: the visual language of every AI template.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/ikanos/v1-dashboard.jpg" width="1440" height="780" alt="v1 Property Dashboard: three project cards that use the same house render, with US addresses and View and Edit buttons." loading="lazy">
+        <span class="pin" style="left:24%;top:38%">6</span>
+        <span class="pin" style="left:4%;top:59%">7</span>
+        <span class="pin" style="left:31%;top:78%">8</span>
+      </figure>
+      <div>
+        <h3>Property Dashboard</h3>
+        <div class="where">Homepage section</div>
+        <ol class="flist">
+          <li><span class="num">6</span><span><b>The same render on all three projects</b>, so the cards can't be told apart at a glance.</span></li>
+          <li><span class="num">7</span><span><b>Beverly Hills, Manhattan, Austin.</b> Prices like $850,000 for a market where rent is quoted in hundreds of US dollars.</span></li>
+          <li><span class="num">8</span><span><b>"Dashboard" with no one to manage:</b> no tenants, rent, leases or repairs, just a progress bar.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/ikanos/v1-calc.jpg" width="1200" height="1150" alt="v1 Smart Cost Calculator: a square footage field, a material breakdown showing $0 on every row, and a dark card claiming AI-powered accuracy." loading="lazy">
+        <span class="pin" style="left:10%;top:22%">9</span>
+        <span class="pin" style="left:93%;top:22%">10</span>
+        <span class="pin" style="left:62%;top:90%">11</span>
+      </figure>
+      <div>
+        <h3>Cost Calculator</h3>
+        <div class="where">Homepage section</div>
+        <ol class="flist">
+          <li><span class="num">9</span><span><b>Square feet and US rates</b> ($150–$400 per sq ft). Zimbabwe builds in square metres.</span></li>
+          <li><span class="num">10</span><span><b>A table of $0s</b> until you fill in three fields, so the first impression is "broken".</span></li>
+          <li><span class="num">11</span><span><b>"Our calculator uses machine learning."</b> It multiplied the area by a fixed rate. The most damaging claim on the page.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="annot rv">
+      <figure class="pins">
+        <img src="assets/ikanos/v1-directory.jpg" width="1200" height="992" alt="v1 Contractor and Retailer Directory: six invented companies with star ratings, US cities, 555 phone numbers and special offers." loading="lazy">
+        <span class="pin" style="left:29%;top:29%">12</span>
+        <span class="pin" style="left:12%;top:40%">13</span>
+        <span class="pin" style="left:17%;top:84%">14</span>
+      </figure>
+      <div>
+        <h3>Directory</h3>
+        <div class="where">Homepage section</div>
+        <ol class="flist">
+          <li><span class="num">12</span><span><b>Invented social proof:</b> "4.9 (156)" ratings for companies that don't exist.</span></li>
+          <li><span class="num">13</span><span><b>US cities and (555) phone numbers</b>, the movie-fake format. Nothing a Zimbabwean could call.</span></li>
+          <li><span class="num">14</span><span><b>Made-up offers</b> ("15% off bulk orders") that the product could never honour.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>Findings, rated</h3><span class="tag">Severity = my rating of impact on trust and tasks</span></div>
+    <div class="tbl-wrap rv">
+      <table>
+        <thead><tr><th>Finding</th><th>Evidence</th><th>Heuristic / principle</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td><b>Claims the product can't back up</b></td><td>"Machine learning" calculator; invented ratings and offers</td><td>Honesty · trust</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>Wrong market</b></td><td>US places, prices, phone numbers and square feet</td><td>Match between system and the real world</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>No clear user or job</b></td><td>Four equal features; no way to rent; dashboard with nothing to manage</td><td>Aesthetic &amp; minimalist design · recognition</td><td><span class="sev h">High</span></td></tr>
+          <tr><td><b>Dead ends</b></td><td>8 "#" links, 3 "coming soon" messages</td><td>User control · error prevention</td><td><span class="sev m">Medium</span></td></tr>
+          <tr><td><b>Primary action needs special hardware</b></td><td>Launch AR/VR as the main button</td><td>Flexibility &amp; efficiency of use</td><td><span class="sev m">Medium</span></td></tr>
+          <tr><td><b>Empty states that look broken</b></td><td>$0 breakdown before input</td><td>Visibility of system status</td><td><span class="sev m">Medium</span></td></tr>
+          <tr><td><b>Template visual language</b></td><td>Orange glow, stock renders, identical cards</td><td>Aesthetic · brand distinctiveness</td><td><span class="sev l">Low</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 REPOSITION ================= -->
+<section class="white" id="define">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">02 <span class="ph">· Reposition</span></p>
+      <h2>From "build with AR" to "rent with confidence".</h2>
+      <p class="lead">Most people in the market aren't building a house this year, but plenty are looking for somewhere to rent, and many landlords still run their units from a notebook, a spreadsheet and WhatsApp. So renting became the core, and 3D moved from headline to helper: it now answers a real question, "will my life fit in this room?"</p>
+    </div>
+
+    <div class="audiences rv">
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><circle cx="12" cy="14" r="2"/></svg></div>
+        <h3>Renters</h3>
+        <p>Looking for a home, often far away or short on time for viewings.</p>
+        <div class="job"><small>Main job</small>Judge a home properly before travelling to see it.</div>
+      </div>
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div>
+        <h3>Property managers</h3>
+        <p>Small landlords and agents with a handful of units and no software.</p>
+        <div class="job"><small>Main job</small>See what needs attention today, and act on it.</div>
+      </div>
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
+        <h3>Tenants</h3>
+        <p>People who already live in a unit and need things fixed and paid.</p>
+        <div class="job"><small>Main job</small>Report a repair, see what they owe, reach the manager.</div>
+      </div>
+      <div class="aud">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 20h20M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Future builders</h3>
+        <p>Families and investors planning a house or a block of flats.</p>
+        <div class="job"><small>Main job</small>Get a realistic budget and find trustworthy builders.</div>
+      </div>
+    </div>
+
+    <div class="insights">
+      <div class="ins rv">
+        <div class="n">01</div>
+        <h3>Technology isn't a value proposition. The job is.</h3>
+        <p>Nobody wakes up wanting AR. They want to know if the sofa fits and the bedroom is big enough. Framing 3D around that question made it useful instead of decorative.</p>
+      </div>
+      <div class="ins rv">
+        <div class="n">02</div>
+        <h3>Photos hide size. Renters waste trips because of it.</h3>
+        <p>Wide-angle listing photos make rooms look bigger. A tour with real dimensions and real-size furniture gives renters what photos can't: scale.</p>
+      </div>
+      <div class="ins rv">
+        <div class="n">03</div>
+        <h3>Small landlords need a to-do list, not a dashboard.</h3>
+        <p>With six or eight units, the question each morning is "what needs me?": a leak, late rent, an unanswered message, a lease ending. Charts come second.</p>
+      </div>
+      <div class="ins rv">
+        <div class="n">04</div>
+        <h3>In property, trust is the whole product.</h3>
+        <p>Deposits, leases and builders involve real money and real risk. Every invented rating or inflated claim costs more trust than it could ever win.</p>
+      </div>
+    </div>
+
+    <div class="hmw rv">
+      <p class="kicker">Problem statement</p>
+      <p class="ps">Renters can't judge a home's size or fit before they visit, and small landlords juggle repairs, rent and leases across notebooks and WhatsApp, so both sides waste time and money.</p>
+      <p class="hm"><b>How might we</b> let renters truly understand a home before they visit, and give managers one calm place to run it once someone moves in, without overpromising anything?</p>
+    </div>
+
+    <div class="principles rv">
+      <div class="pr"><div class="l">Principle 1</div><h3>The job first, the tech second</h3><p>3D and AR appear only where they answer a real question.</p></div>
+      <div class="pr"><div class="l">Principle 2</div><h3>Real size, real place</h3><p>Metres, US dollars, Harare and Bulawayo addresses, real companies.</p></div>
+      <div class="pr"><div class="l">Principle 3</div><h3>People decide</h3><p>Scores and predictions advise. They never approve, decline or judge.</p></div>
+      <div class="pr"><div class="l">Principle 4</div><h3>Say what you don't know</h3><p>Label estimates, simulations and design ideas as exactly that.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 STRUCTURE ================= -->
+<section id="structure">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">03 <span class="ph">· Structure</span></p>
+      <h2>Two products that meet at the home.</h2>
+      <p class="lead">A public site for renters and future builders, and a manager app for the people who run the homes. The unit is the shared object: a manager adds it, it appears on the homepage with its 3D tour, and the application lands back in the manager's list.</p>
+    </div>
+
+    <div class="ia">
+      <div class="ia-box rv">
+        <h3>v1</h3>
+        <p>One long page, organised by feature.</p>
+        <ul class="tree">
+          <li><b>Nav (4)</b><span>Properties · AR Builder · Cost Calculator · Directory</span></li>
+          <li class="x"><b>Sign In · Get Started</b><span>"Coming soon", and a scroll to the AR section</span></li>
+          <li><b>Homepage sections</b><span>Hero · Property dashboard · AR &amp; VR · Calculator · Directory</span></li>
+          <li class="x"><b>Footer (8)</b><span>About · Careers · Blog · Contact · Help · Docs · Privacy · Terms, all linking to "#"</span></li>
+        </ul>
+      </div>
+      <div class="ia-box rv">
+        <h3>v2</h3>
+        <p>Organised by audience and job, with real pages behind every link.</p>
+        <ul class="tree">
+          <li class="hl"><b>Public site</b><span>Homes · How it works · House planner · Builders and agents · Open the demo</span></li>
+          <li class="hl"><b>Home tour (/tour/…)</b><span>Rooms · 3 views · 29 real-size pieces · finishes · measure · share · apply</span></li>
+          <li class="hl"><b>Manager app</b><span>Overview · Units · Applications · Maintenance · Payments · Messages · Tenant view</span></li>
+          <li><b>Planner</b><span>Model + live cost · where the money goes · see it on your site · projects</span></li>
+          <li><b>Phone tab bars</b><span>Homes · Planner · Builders · Demo, and Overview · Units · Repairs · Payments · More</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>The renter's journey</h3><span class="tag">From the "How it works" section</span></div>
+    <div class="ladder rv">
+      <div class="first"><b>Find</b>Homes with price, size and address up front</div>
+      <div><b>Look around</b>Walk through every room in 3D</div>
+      <div><b>Check the fit</b>Real-size furniture, finishes, a tape measure</div>
+      <div><b>Apply</b>One short form, read by a person</div>
+      <div><b>Move in</b>Every step tracked, from checks to keys</div>
+      <div><b>Live there</b>Repairs with a photo, rent, messages</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 DESIGN ================= -->
+<section class="white" id="design">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">04 <span class="ph">· Design</span></p>
+      <h2>Eight decisions, from the homepage to the tape measure.</h2>
+      <p class="lead">Each one traces back to an audit finding, an insight or a principle. Where v1 had an equivalent, it's shown first.</p>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 01 · Findings 1–5</div>
+        <h3>Lead with the home, not the technology</h3>
+        <p>"Walk through your next home" replaces "Build Your Dream With AR &amp; AI". One button, See homes, goes straight to listings that show what renters compare first: monthly rent, bedrooms, bathrooms, size in m² and the full address.</p>
+        <p class="why"><b>Why:</b> the headline now states a benefit a renter recognises. The black-and-white palette lets the homes and the 3D rooms carry the colour.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">v1</span><img src="assets/ikanos/v1-home.jpg" width="1440" height="900" alt="v1 hero." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">v2</span><img src="assets/ikanos/home-homes.jpg" width="1440" height="560" alt="Homes to rent: Msasa 202 at $750 a month, 2 bed, 2 bath, 85 m², Avondale; Jacaranda 4A at $600 a month, 1 bed, 1 bath, 65 m², Borrowdale." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 02 · Insights 01–02</div>
+        <h3>A 3D tour that answers "will it fit?"</h3>
+        <p>Every room of a unit can be toured from above, at eye level, or through the phone camera in AR. 29 furniture pieces, each labelled with its real width ("Sofa, 2.13 m wide"), can be dragged in. A Measure tool reads the distance between any two points, and finishes for walls, floors and kitchen cabinets swap live.</p>
+        <p class="why"><b>Why:</b> scale is what photos can't show. Putting widths on every piece turns "looks nice" into "my 2.9 m corner sofa won't fit against that wall".</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg a">Walk through</span><img src="assets/ikanos/tour-walk.jpg" width="1440" height="900" alt="Eye-level walk-through of the furnished living area, with kitchen, sofa, coffee table and curtains." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">From above</span><img src="assets/ikanos/tour-bedroom.jpg" width="1440" height="900" alt="Bedroom 1 from above with a navy bed, nightstands and a wardrobe, the view switcher and the Measure button." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 03 · Insight 03</div>
+        <h3>The manager's home screen is a to-do list</h3>
+        <p>The overview opens with one sentence: "6 of 8 units occupied. $3,720 of $4,420 rent is in." Under "Needs you", repairs, sensor alerts, overdue rent, messages, applications and lease renewals sit in one list, each tagged and one tap from the fix. Money, likely leavers and repeat repairs come after.</p>
+        <p class="why"><b>Why:</b> a small landlord's question is "what needs me today?", not "show me charts". Answer that first, then give context.</p>
+      </div>
+      <figure class="shot"><img src="assets/ikanos/overview.jpg" width="1200" height="1293" alt="Manager overview: '6 of 8 units occupied', a Needs you list with tagged items, a Money in and out bar chart, Who might leave, and Repairs that keep coming back." loading="lazy"></figure>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 04 · Principle 3</div>
+        <h3>Scores explain themselves, and people decide</h3>
+        <p>Each application gets a score out of 100, broken into three visible parts: income against rent (40), credit (35) and rent history (25). The page says it plainly: "They never approve or decline anyone: you do." A moving-in checklist (background check, references, deposit, keys, lease) has to be complete before Move in today unlocks.</p>
+        <p class="why"><b>Why:</b> automated tenant screening can quietly discriminate. Showing the parts and keeping a human on the button makes the reasoning visible and keeps responsibility where it belongs.</p>
+      </div>
+      <figure class="shot"><img src="assets/ikanos/applications.jpg" width="1200" height="1058" alt="Applications: two applicants with scores of 100 and 60, each broken into income, credit and rent history, Approve and Decline buttons, and a moving-in checklist." loading="lazy"></figure>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 05 · Insight 03</div>
+        <h3>Repairs and rent, in plain words</h3>
+        <p>Repairs are sorted by urgency from the words tenants use, such as gas, sparks or leaking. Equipment sensors flag a geyser using 16.2 kWh a day instead of 11.4, and say openly that readings are simulated until real devices are connected. Payments show who's overdue, with Copy reminder and Record payment buttons, because tenants pay landlords directly.</p>
+        <p class="why"><b>Why:</b> the product fits how rent is actually paid in Zimbabwe (bank transfer, then record it) instead of pretending to be a payment processor.</p>
+      </div>
+      <div class="grid3">
+        <figure class="shot"><img src="assets/ikanos/maintenance.jpg" width="1200" height="1192" alt="Maintenance: 2 open repairs sorted by urgency, equipment sensors with sparklines, finished repairs with costs." loading="lazy"></figure>
+        <figure class="shot"><img src="assets/ikanos/payments.jpg" width="1200" height="908" alt="Payments: $700 overdue, rent list with paid and overdue tags, Copy reminder and Record payment, and an expenses list." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 06 · Audience: tenants</div>
+        <h3>A tenant view that answers the 3 a.m. questions</h3>
+        <p>Tenants see what they owe in the headline ("$700 rent to pay"), report a repair with a photo, check past payments and message their manager. An assistant answers "How much do I owe?" or "When is my repair visit?" from their own records only.</p>
+        <p class="why"><b>Why:</b> most tenant messages are the same few questions. Answering them from the tenant's own data saves both sides a call, without guessing.</p>
+      </div>
+      <figure class="shot"><img src="assets/ikanos/tenant.jpg" width="1200" height="1225" alt="Tenant view: '$700 rent to pay', a Pay rent button, repairs, rent paid history, messages and an Ask the assistant panel with suggested questions." loading="lazy"></figure>
+    </div>
+
+    <div class="decision rv">
+      <div class="d-txt">
+        <div class="n">Decision 07 · Findings 9–11</div>
+        <h3>A planner that shows its working</h3>
+        <p>The "AI-powered" calculator became a planner: set width, depth, floors, roof, walls and finish, and a 3D model and the cost update as you go. Rates are the middle of published 2026 estimates for Harare, in US$ per m², and the page says what's left out (land, council fees) and invites you to type in your own rate once you have a quote. "See it on your site" drops the model onto a camera view or a photo of your plot, and says it can't measure the ground.</p>
+        <p class="why"><b>Why:</b> a believable estimate beats an impressive one. Showing the formula and its limits is what makes the number useful.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">v1</span><img src="assets/ikanos/v1-calc.jpg" width="1200" height="1150" alt="v1 calculator with $0 rows and an AI claim." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">v2</span><img src="assets/ikanos/planner.jpg" width="1440" height="900" alt="House planner: a 3D two-storey house with 9 m and 13.5 m dimension labels, and a panel with an estimated build cost of $151,875 for 243 m² at $625 per m², with sliders and options." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">v2</span><img src="assets/ikanos/planner-money.jpg" width="1440" height="340" alt="Where the money goes: the estimate split into framing, electrical, foundation, plumbing, finishing and roofing, with a note on what the rates leave out." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="decision flip rv">
+      <div class="d-txt">
+        <div class="n">Decision 08 · Findings 12–14</div>
+        <h3>A directory you can check, not just believe</h3>
+        <p>Six invented contractors with star ratings became 25 real Zimbabwean builders, suppliers and estate agents. Each one says why it's listed ("Working since 1934 and listed on the Zimbabwe Stock Exchange"). The page states "We don't work with them, rate them or earn from them", gives the date details were checked, and tells people how to verify membership of the Construction Industry Federation or the Estate Agents Council. A roofing supplier carries a warning to ask for asbestos-free products.</p>
+        <p class="why"><b>Why:</b> fake ratings borrow trust. A clear reason for listing, and a way to check it, earns trust.</p>
+      </div>
+      <div class="stack-ba">
+        <figure class="shot"><span class="tg">v1</span><img src="assets/ikanos/v1-directory.jpg" width="1200" height="992" alt="v1 directory with invented ratings." loading="lazy"></figure>
+        <figure class="shot"><span class="tg a">v2</span><img src="assets/ikanos/directory.jpg" width="1200" height="1042" alt="v2 directory: 'Builders, suppliers and estate agents in Zimbabwe' with a verification note, a search box, filters and real companies such as Masimba Holdings and Exodus & Company." loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="sub-h rv"><h3>Mobile</h3><span class="tag">390px · tab bars and sticky actions</span></div>
+    <div class="phones4 rv">
+      <figure><div class="phone2"><img src="assets/ikanos/mobile-home.jpg" width="390" height="844" alt="Homepage on a phone with a bottom tab bar." loading="lazy"></div><figcaption>Bottom tabs: Homes, Planner, Builders, Demo</figcaption></figure>
+      <figure><div class="phone2"><img src="assets/ikanos/mobile-tour.jpg" width="390" height="844" alt="Tour on a phone." loading="lazy"></div><figcaption>Share tour and Apply stay under the thumb</figcaption></figure>
+      <figure><div class="phone2"><img src="assets/ikanos/mobile-overview.jpg" width="390" height="844" alt="Manager overview on a phone." loading="lazy"></div><figcaption>The manager app gets its own tab bar</figcaption></figure>
+      <figure><div class="phone2"><img src="assets/ikanos/mobile-tenant.jpg" width="390" height="844" alt="Tenant view on a phone." loading="lazy"></div><figcaption>Pay rent, fixed at the bottom</figcaption></figure>
+    </div>
+    <p class="note rv">On phones, each side of the product has a bottom tab bar, and the page's main action (Apply, Pay rent, Save as project with the live cost) sits in a bar above it, so the key step is always one thumb away.</p>
+  </div>
+</section>
+
+<!-- ================= 05 TRUST ================= -->
+<section id="trust">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">05 <span class="ph">· Trust</span></p>
+      <h2>Honesty is a design system too.</h2>
+      <p class="lead">The biggest change between v1 and v2 isn't visual. It's that every number, prediction and picture now says what it is. I wrote these lines as deliberately as any component.</p>
+    </div>
+    <div class="honest rv">
+      <div class="hon"><span>3D tour</span><q>Everything in the room is a design idea, not a photo of this home.</q><p>Renters know what's real (the room size) and what's staging (the furniture).</p></div>
+      <div class="hon"><span>Applications</span><q>They never approve or decline anyone: you do.</q><p>Scores support a decision; they don't make it.</p></div>
+      <div class="hon"><span>Who might leave</span><q>An estimate, not a prediction model.</q><p>Points for late rent, open repairs and rent against market, shown openly.</p></div>
+      <div class="hon"><span>Sensors</span><q>These readings are simulated until real devices are connected.</q><p>The idea is demonstrated without pretending the hardware exists.</p></div>
+      <div class="hon"><span>Planner</span><q>Size it by eye: this view doesn't measure the ground.</q><p>AR on a photo is a sketch, and the page says so. Photos and video stay on the device.</p></div>
+      <div class="hon"><span>Directory</span><q>We don't work with them, rate them or earn from them.</q><p>Plus the date checked and how to verify a builder or agent yourself.</p></div>
+    </div>
+
+    <div class="sub-h rv"><h3>Design system</h3><span class="tag">Tokens from the live build</span></div>
+    <div class="ds rv">
+      <div>
+        <div class="swatches">
+          <div class="sw"><div class="c" style="--c:#121212"></div><b>Ink</b><span>#121212</span></div>
+          <div class="sw"><div class="c" style="--c:#F5F5F5"></div><b>Background</b><span>#F5F5F5</span></div>
+          <div class="sw"><div class="c" style="--c:#FFFFFF"></div><b>Card</b><span>#FFFFFF</span></div>
+          <div class="sw"><div class="c" style="--c:#5E6E74"></div><b>Steel</b><span>#5E6E74</span></div>
+          <div class="sw"><div class="c" style="--c:#BA1C1C"></div><b>Alert</b><span>#BA1C1C</span></div>
+        </div>
+        <p class="note">A deliberately monochrome interface: the homes, rooms and models are the colour. Status colours appear only in small tags (repair, overdue, application), always with a word, never colour alone.</p>
+      </div>
+      <div class="type-card">
+        <div class="f1">Radio Canada</div><span>One humanist typeface for headings and interface</span>
+        <div class="f2" style="font-family:var(--display)">6 of 8 units occupied</div><span>Headlines are sentences that state the situation</span>
+      </div>
+    </div>
+    <div class="patterns rv">
+      <div class="pattern"><div class="chips"><span class="chip" style="background:#FCEFC7;color:#6B4A00">Repair</span><span class="chip" style="background:#FBE0E0;color:#8E1616">Overdue</span><span class="chip" style="background:#EBEBEB;color:#121212">Application</span></div><b>Status tags</b><span>A word plus a tint, so the list can be scanned by type without relying on colour.</span></div>
+      <div class="pattern"><b style="font-size:22px;font-family:var(--display);margin-bottom:10px;line-height:1.2">$700 overdue</b><b>Sentence headlines</b><span>Every manager page opens by stating its situation: "2 open repairs", "$700 overdue".</span></div>
+      <div class="pattern"><div class="demo-btn" style="padding:10px 18px">Apply for this unit</div><b>Sticky action bar</b><span>On phones, the page's one main action rides above the tab bar.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 BUILD ================= -->
+<section class="dark" id="build">
+  <div class="wrap">
+    <div class="sec-intro rv" style="margin-bottom:0">
+      <p class="kicker">06 <span class="ph">· Build</span></p>
+      <h2>Real 3D and real AR, not a scripted walkthrough.</h2>
+      <p class="lead">The earliest "AR Builder" was a scripted sequence of explanation steps. The June rebuild switched to real WebXR on Three.js, and v2 carried that engine into the room tours and the planner.</p>
+      <div class="stack"><span>React</span><span>TypeScript</span><span>Three.js</span><span>WebXR</span><span>Tailwind + shadcn/ui</span><span>Browser storage</span><span>Vercel</span></div>
+    </div>
+    <div class="build-grid rv">
+      <div class="bcard"><h3>Why AR didn't launch</h3><p>Browsers only start an AR session inside a real tap. The first attempt started it asynchronously and lost that gesture, so nothing happened. The fix calls requestSession directly in the tap handler and shows a message if the device says no.</p></div>
+      <div class="bcard"><h3>Works on any device</h3><p>Tracked AR runs on Android phones with Chrome. Everyone else, including iPhone users, gets the full 3D tour, and the page says so instead of showing a broken button.</p></div>
+      <div class="bcard"><h3>A demo you can't break</h3><p>Sample homes, tenants and payments live in the visitor's browser. Anyone can approve, record and repair freely, then press Restore sample data to start again.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 VALIDATE ================= -->
+<section id="validate">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">07 <span class="ph">· Validate</span></p>
+      <h2>What I'd test with real renters and landlords.</h2>
+      <p class="lead">The live demo proves the product works. It doesn't yet prove people want it. This is the plan before real homes and money go on it.</p>
+    </div>
+    <div class="tbl-wrap rv" style="margin-top:0">
+      <table>
+        <thead><tr><th>Question</th><th>Method</th><th>Success looks like</th></tr></thead>
+        <tbody>
+          <tr><td><b>Do tours help people judge size?</b></td><td>Renters estimate room sizes and furniture fit from photos vs the 3D tour, then visit</td><td>Closer estimates and fewer "it looked bigger online" reactions</td></tr>
+          <tr><td><b>Is "Needs you" the right home screen?</b></td><td>Two-week diary study with 3–5 small landlords using their own units</td><td>Daily use; fewer missed renewals and late replies</td></tr>
+          <tr><td><b>Are application scores fair?</b></td><td>Review the scoring rules with a property lawyer and test against real, anonymised applications</td><td>No proxy for protected traits; managers understand every point</td></tr>
+          <tr><td><b>Does anyone use AR?</b></td><td>Track use of each view (above, walk through, camera)</td><td>Keep AR only if it changes decisions; otherwise lead with 3D</td></tr>
+          <tr><td><b>Does it fill homes faster?</b></td><td>Pilot with one landlord: days empty and wasted viewings, before and after</td><td>Fewer viewings per signed lease</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="signals rv">
+      <div class="sig"><h3><i style="--c:#1F6B47">✓</i>Done</h3>
+        <ul>
+          <li>An honest audit of my own v1, and a repositioned product</li>
+          <li>Live renter site, 3D tours, manager app, planner and directory</li>
+          <li>WebXR AR on Android Chrome, with a 3D fallback everywhere else</li>
+        </ul>
+      </div>
+      <div class="sig"><h3><i style="--c:#4F5E64">→</i>Next</h3>
+        <ul>
+          <li>Real accounts and a database in place of browser storage</li>
+          <li>Measured room capture, so tours match each real unit</li>
+          <li>EcoCash and bank payment links, once a landlord pilot proves the need</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section class="dark" id="reflection">
+  <div class="wrap">
+    <div class="sec-intro rv">
+      <p class="kicker">08 <span class="ph">· Reflection</span></p>
+      <h2>What this project taught me.</h2>
+    </div>
+    <div class="reflect rv">
+      <div class="rcard"><h3>What worked</h3>
+        <ul>
+          <li>Auditing my own work as harshly as a client's. v1's problems were obvious once I wrote them down.</li>
+          <li>Asking "which job does this help?" for every feature. It cut the noise and found the core.</li>
+          <li>Treating honest copy as a design material, not legal small print.</li>
+        </ul>
+      </div>
+      <div class="rcard"><h3>Limits</h3>
+        <ul>
+          <li>Sample data only: no real tenants, homes or payments yet.</li>
+          <li>Tours show a designed room at the unit's real size, not a scan of the actual home.</li>
+          <li>AR tracking needs an Android phone with Chrome.</li>
+        </ul>
+      </div>
+      <div class="rcard"><h3>What I'd do differently</h3>
+        <ul>
+          <li>Talk to renters and landlords before choosing the technology, not after.</li>
+          <li>Paper-test the manager to-do list with landlords early, since it's the screen they'd open every day.</li>
+          <li>Start with one city and one landlord, then grow.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="north rv"><b>North-star metric</b><span>In-person viewings per signed lease: fewer wasted trips for renters and managers</span></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="next">
+      <a href="index.html#work"><div class="lab">← Back to</div><div class="ttl">All work</div></a>
+      <a href="cbz-case-study.html" style="text-align:right"><div class="lab">Next case study</div><div class="ttl">CBZ Holdings <span aria-hidden="true">→</span></div></a>
+    </div>
+    <div class="colo"><span>Nkosinamandla Moyo Sangweni</span><span>Ikanós Pinnâh · Live demo with sample data</span><span>© 2026</span></div>
+  </div>
+</footer>
+
+<a class="nk-home" href="index.html#work" aria-label="Back to Nkosi's portfolio"><span aria-hidden="true">←</span><b>Nkosi.</b>Portfolio</a>
+
+<script>
+  // reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      els.forEach(function(e){ e.classList.add('in'); }); return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // reading progress + active phase in the top bar
+  (function(){
+    var bar = document.getElementById('progress');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.phase-nav a'));
+    var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? (window.pageYOffset / max) * 100 : 0) + '%';
+      var mark = window.pageYOffset + window.innerHeight * 0.35, active = -1;
+      secs.forEach(function(s, i){ if(s && s.offsetTop <= mark) active = i; });
+      links.forEach(function(a, i){ a.classList.toggle('on', i === active); });
+    }
+    window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // before / after slider — the range input drives a CSS variable, so it works with mouse, touch and keyboard
+  (function(){
+    var box = document.getElementById('compare');
+    if(!box) return;
+    var input = box.querySelector('input');
+    function set(){ box.style.setProperty('--pos', input.value + '%'); input.setAttribute('aria-valuetext', (100 - input.value) + '% of the redesign visible'); }
+    input.addEventListener('input', set);
+    set();
+  })();
+</script>
+</body>
+</html>

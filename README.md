@@ -19,7 +19,8 @@ Zimbabwe. The site leads with problem-solving and is organised into two departme
 | `ultrajoy-case-study.html` | Ultrajoy — full UX process for a live Victoria Falls booking marketplace (featured) |
 | `cbz-case-study.html` | CBZ Holdings: UX case study for an unsolicited concept redesign of cbz.co.zw (live build: https://cbz-blush.vercel.app) |
 | `posb-case-study.html` | POSB: UX case study for an unsolicited plain-language, accessibility-led concept redesign of posb.co.zw (live build: https://posb-redesign.vercel.app) |
-| `assets/` | Screenshots used by the featured cards and the Ultrajoy, CBZ, POSB and SocialHub case studies |
+| `ikanos-case-study.html` | Ikanós Pinnâh: product case study on redesigning my own AR prototype into a rental and property management product (live demo: https://ikainos-pinnar.vercel.app) |
+| `assets/` | Screenshots used by the featured cards and the Ultrajoy, Ikanós Pinnâh, CBZ, POSB and SocialHub case studies |
 
 Every project on the landing page links out to these files, so keep them together.
 
